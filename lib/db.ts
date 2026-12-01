@@ -156,7 +156,7 @@ async function insertMagnoliaSeed() {
   const pros: { id: string; name: string; title: string; bio: string; sort: number; hours: Record<string, DayHours>; cats: Set<string> }[] = [
     {
       id: "constanza",
-      name: "Constanza Dura",
+      name: "Constanza Durán",
       title: "Cosmetóloga · Estética facial y cuidado de la piel",
       bio: "Directora de Magnolia Derm (@conidermopink). Protocolos personalizados de cosmetología clínica, cuidado de barrera cutánea y bienestar.",
       sort: 1,
@@ -164,10 +164,10 @@ async function insertMagnoliaSeed() {
       cats: COSMETO_CATS,
     },
     {
-      id: "odontologa",
-      name: "Odontóloga · Armonización orofacial",
-      title: "Cirujano Dentista · Armonización orofacial y pabellón",
-      bio: "Especialista en armonización orofacial, ácido hialurónico, toxina botulínica y procedimientos estéticos en pabellón. (Editable desde el panel).",
+      id: "constanza-angulo",
+      name: "Dra. Constanza Angulo",
+      title: "Odontóloga · Armonización orofacial e inyectables",
+      bio: "Cirujano Dentista encargada de tratamientos inyectables y armonización orofacial: ácido hialurónico, labios, rinomodelación, toxina botulínica y procedimientos en pabellón.",
       sort: 2,
       hours: WEEK("10:00", "19:00", "14:00"),
       cats: DENTIST_CATS,
@@ -211,6 +211,18 @@ async function seedAndMigrate() {
   if (count === 0 && profCount === 0) {
     await insertMagnoliaSeed();
   }
+
+  // Actualiza nombres reales del equipo (Constanza Durán y Dra. Constanza Angulo) si ya se había sembrado el placeholder inicial.
+  await once("magnolia-team-constanzas-v1", async () => {
+    await pgRun("UPDATE professionals SET name = 'Constanza Durán' WHERE id = 'constanza' AND name = 'Constanza Dura'");
+    await pgRun(
+      `UPDATE professionals
+       SET name = 'Dra. Constanza Angulo',
+           title = 'Odontóloga · Armonización orofacial e inyectables',
+           bio = 'Cirujano Dentista encargada de tratamientos inyectables y armonización orofacial: ácido hialurónico, labios, rinomodelación, toxina botulínica y procedimientos en pabellón.'
+       WHERE id = 'odontologa' AND name LIKE 'Odontóloga%'`,
+    );
+  });
 }
 
 export async function ensureDb(): Promise<void> {
