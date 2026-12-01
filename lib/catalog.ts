@@ -1,0 +1,44 @@
+// Categorías y textos compartidos entre la web pública y el panel.
+export const CATS: Record<string, string> = {
+  evaluacion: "Evaluación",
+  nariz: "Nariz",
+  labios: "Labios",
+  armonizacion: "Ácido hialurónico",
+  toxina: "Toxina botulínica",
+  dental: "Dental",
+};
+
+export const STATUS_LABEL: Record<string, string> = {
+  pendiente_pago: "Esperando pago",
+  pendiente_permiso: "Esperando permiso",
+  confirmada: "Confirmada",
+  en_espera: "En sala de espera",
+  atendiendose: "Atendiéndose",
+  atendida: "Atendida",
+  no_asiste: "No asiste",
+  cancelada: "Cancelada",
+  expirada: "Pago no completado",
+};
+
+/** Dirección de la foto de un profesional: incluida en la web ("/img/…") o subida desde el panel. */
+export const photoUrl = (photo: string) => (photo.startsWith("/") ? photo : `/fotos/${photo}`);
+
+export const WEEKDAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+/** Agrupa días seguidos con el mismo horario: "Lun–Vie 10:00–19:00". */
+export function summarizeHours(hours: Record<string, { open: string; close: string } | null>): string[] {
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  const out: string[] = [];
+  let i = 0;
+  while (i < order.length) {
+    const h = hours[String(order[i])];
+    let j = i;
+    while (j + 1 < order.length && JSON.stringify(hours[String(order[j + 1])]) === JSON.stringify(h)) j++;
+    if (h) {
+      const a = WEEKDAYS[order[i]].slice(0, 3), b = WEEKDAYS[order[j]].slice(0, 3);
+      out.push(`${i === j ? a : `${a}–${b}`} ${h.open}–${h.close}`);
+    }
+    i = j + 1;
+  }
+  return out;
+}

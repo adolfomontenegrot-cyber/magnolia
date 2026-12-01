@@ -1,0 +1,142 @@
+/* Web de la Dra. Makarena Berenguela: su propia identidad (crema, negro y dorado; Cormorant Garamond + Jost). */
+.mk {
+  --mk-bg: #F5F0E9; --mk-paper: #FFFDFA; --mk-ink: #151515; --mk-text: #3F3B36; --mk-muted: #57524B;
+  --mk-gold: #7E6031; --mk-gold-light: #D2B079; --mk-line: #E2D9CC; --mk-dark: #111111; --mk-dark-text: #CFCAC2;
+  background: var(--mk-bg); color: var(--mk-ink); font-family: var(--mk-sans), "Avenir Next", Arial, sans-serif;
+  font-size: 17px; line-height: 1.6; color-scheme: light;
+}
+.mk * { box-sizing: border-box; }
+.mk h1, .mk h2, .mk h3 { font-family: var(--mk-serif), Georgia, serif; font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: 0; }
+.mk p { margin: 0; }
+.mk a { color: inherit; }
+.mk img { max-width: 100%; display: block; }
+.mk :focus-visible { outline: 2px solid var(--mk-gold); outline-offset: 3px; }
+.mk-wrap { max-width: 1180px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.mk-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--mk-gold); }
+.mk-dark .mk-eyebrow { color: var(--mk-gold-light); }
+.mk-h2 { font-size: clamp(34px, 5vw, 48px); line-height: 1.05; }
+
+.mk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; background: var(--mk-ink); color: var(--mk-bg) !important; font-weight: 500; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--mk-ink); }
+.mk-btn:hover { background: #2b2b2b; }
+.mk-btn-line { background: transparent; color: var(--mk-ink) !important; }
+.mk-btn-line:hover { background: var(--mk-ink); color: var(--mk-bg) !important; }
+.mk-dark .mk-btn { background: var(--mk-bg); color: var(--mk-ink) !important; border-color: var(--mk-bg); }
+.mk-dark .mk-btn-line { background: transparent; color: var(--mk-bg) !important; }
+.mk-btn-sm { min-height: 44px; padding: 0 20px; font-size: 13px; }
+
+/* Header siempre visible con el botón de evaluación */
+.mk-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(245, 240, 233, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--mk-line); }
+.mk-header .mk-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.mk-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; min-width: 0; }
+.mk-brand img { height: 42px; width: auto; }
+.mk-brand b { display: block; font-family: var(--mk-serif), serif; font-weight: 600; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.2; }
+.mk-brand small { display: block; font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: var(--mk-muted); }
+.mk-nav { display: flex; align-items: center; gap: 24px; }
+.mk-nav a:not(.mk-btn) { text-decoration: none; font-size: 15px; }
+
+/* Hero */
+.mk-hero .mk-wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 64px 72px; }
+.mk-hero h1 { font-size: clamp(46px, 7vw, 72px); line-height: 1; }
+.mk-hero .lead { font-size: 19px; color: var(--mk-text); max-width: 520px; }
+.mk-hero .tagline { font-family: var(--mk-serif), serif; font-style: italic; font-size: 22px; color: var(--mk-gold); }
+.mk-stack { display: flex; flex-direction: column; gap: 22px; }
+.mk-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.mk-hero figure { margin: 0; aspect-ratio: 4 / 5; max-height: 660px; overflow: hidden; }
+.mk-hero figure img { width: 100%; height: 100%; object-fit: cover; object-position: 64% 40%; }
+
+.mk-seals { background: var(--mk-paper); border-block: 1px solid var(--mk-line); }
+.mk-seals .mk-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-block: 26px; text-align: center; }
+.mk-seals p { font-size: 13px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+
+.mk-section { padding-block: 96px; }
+.mk-paper { background: var(--mk-paper); border-block: 1px solid var(--mk-line); }
+.mk-dark { background: var(--mk-dark); color: #F2EEE8; }
+.mk-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+
+.mk-eco figcaption { display: grid; gap: 8px; padding-top: 12px; }
+.mk-eco figcaption .labels { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; font-size: 15px; color: var(--mk-dark-text); }
+.mk-eco figure { margin: 0; }
+.mk-eco figure img { border: 1px solid #2A2724; width: 100%; }
+.mk-point { border-top: 1px solid #2F2B27; padding-top: 18px; display: grid; gap: 6px; }
+.mk-point h3 { font-size: 25px; }
+.mk-point p { color: var(--mk-dark-text); }
+
+.mk-about img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 72% 30%; }
+.mk-about p { color: var(--mk-text); }
+
+.mk-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.mk-gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+.mk-center { display: grid; gap: 12px; justify-items: center; text-align: center; margin-bottom: 44px; }
+.mk-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--mk-line); border: 1px solid var(--mk-line); }
+.mk-card { background: var(--mk-paper); padding: 32px; display: flex; flex-direction: column; gap: 10px; }
+.mk-card img { width: 100%; height: 260px; object-fit: cover; margin-bottom: 14px; }
+.mk-card h3 { font-size: 28px; line-height: 1.1; }
+.mk-card p { color: var(--mk-muted); }
+.mk-card .more { margin-top: auto; padding-top: 10px; font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--mk-gold); text-decoration: none; }
+.mk-card-dark { background: var(--mk-ink); color: var(--mk-bg); justify-content: center; }
+.mk-card-dark p { color: var(--mk-dark-text); }
+.mk-card-dark .mk-btn { background: var(--mk-bg); color: var(--mk-ink) !important; border-color: var(--mk-bg); align-self: flex-start; }
+
+.mk-facts { display: grid; }
+.mk-facts > div { display: grid; gap: 4px; padding: 20px 0; border-bottom: 1px solid var(--mk-line); }
+.mk-facts > div:last-child { border-bottom: 0; }
+.mk-facts b { font-family: var(--mk-serif), serif; font-weight: 600; font-size: 26px; }
+.mk-facts span { color: var(--mk-muted); }
+
+.mk-quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.mk-quote > div { padding: 72px 48px; display: grid; align-content: center; gap: 18px; }
+.mk-quote blockquote { margin: 0; font-family: var(--mk-serif), serif; font-weight: 500; font-style: italic; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; max-width: 460px; }
+.mk-quote img { width: 100%; height: 100%; min-height: 440px; object-fit: cover; object-position: 50% 25%; }
+
+.mk-info { display: flex; gap: 12px; align-items: flex-start; color: var(--mk-dark-text); }
+.mk-info svg { flex: none; margin-top: 4px; }
+.mk-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.mk-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #3A3631; color: var(--mk-dark-text); font-size: 14px; text-decoration: none; }
+.mk-links a:hover { border-color: var(--mk-gold-light); color: #fff; }
+
+.mk-footer { background: #0A0A0A; color: #A39D94; border-top: 1px solid #1F1D1B; padding-block: 44px 96px; }
+.mk-footer .mk-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; font-size: 14px; }
+.mk-footer img { width: 220px; height: auto; }
+.mk-footer a { color: #E2DCD3; }
+
+/* Botón fijo en el celular: agendar siempre a mano */
+.mk-float { display: none; }
+
+@media (max-width: 900px) {
+  .mk-nav a:not(.mk-btn) { display: none; }
+  .mk-hero .mk-wrap, .mk-split, .mk-quote { grid-template-columns: 1fr; }
+  .mk-hero .mk-wrap { gap: 32px; padding-block: 40px 56px; }
+  .mk-cards { grid-template-columns: 1fr 1fr; }
+  .mk-seals .mk-wrap { grid-template-columns: 1fr 1fr; }
+  .mk-quote > div { padding: 56px 24px; }
+  .mk-section { padding-block: 72px; }
+}
+@media (max-width: 600px) {
+  .mk-header .mk-btn { display: none; }
+  .mk-brand small { display: none; }
+  .mk-brand b { font-size: 15px; letter-spacing: .1em; }
+  .mk-cards, .mk-gallery { grid-template-columns: 1fr; }
+  .mk-eco figcaption .labels { grid-template-columns: 1fr; }
+  .mk-float {
+    display: flex; position: fixed; z-index: 40; left: 0; right: 0; bottom: 0;
+    padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: rgba(245, 240, 233, .97); border-top: 1px solid var(--mk-line); gap: 10px;
+  }
+  .mk-float .mk-btn { flex: 1; min-height: 48px; }
+}
+.mk-card-mark { height: 260px; margin-bottom: 14px; background: var(--mk-bg); display: grid; place-items: center; }
+.mk-card .mk-card-mark img { width: 90px; height: auto; margin: 0; opacity: .55; }
+
+/* El formulario de reserva compartido, vestido con la estética de la Maka */
+.mk-booking {
+  --bg: #F5F0E9; --surface: #FFFDFA; --ink: #151515; --muted: #57524B; --line: #E2D9CC;
+  --accent: #151515; --accent-ink: #F5F0E9; --accent-soft: #EDE5D9; --sage: #7E6031; --cream: #EDE5D9;
+  --danger: #9a4a3c; --danger-soft: #f3e2dd; --sand-soft: #EDE5D9; --radius: 0px;
+  color: var(--ink);
+}
+.mk-booking h2, .mk-booking h3, .mk-booking .step-title .n { font-family: var(--mk-serif), Georgia, serif; font-weight: 600; }
+.mk-booking .btn { text-transform: uppercase; letter-spacing: .1em; font-size: 14px; font-weight: 500; border-radius: 0; min-height: 52px; }
+.mk-booking .input, .mk-booking .select { border-radius: 0; background: var(--surface); }
+.mk-back { min-height: 40px !important; }
+@media (max-width: 600px) { .mk-header .mk-back { display: inline-flex; } }
