@@ -1,0 +1,819 @@
+<title>ALBAR Clínica Dental y Estética</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one page, two faces — public catalogue (sell) and #panel (manage: agenda + treatments), both reading the same data */
+:root {
+  --bg: #f6f7f7;
+  --surface: #ffffff;
+  --ink: #18242b;
+  --muted: #5d6b72;
+  --line: #dfe4e5;
+  --accent: #a8475f;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6e6ea;
+  --teal: #2f6f73;
+  --teal-soft: #e2efef;
+  --violet-soft: #ebe8f4;
+  --sand: #8a6a2c;
+  --sand-soft: #f1ede4;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11181c; --surface: #182227; --ink: #e9eef0; --muted: #9eadb3; --line: #2a373d;
+    --accent: #e07b93; --accent-ink: #1a0f13; --accent-soft: #3a2229;
+    --teal: #6fb5b8; --teal-soft: #1d3234; --violet-soft: #26233a; --sand: #d6b46e; --sand-soft: #2b2822;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11181c; --surface: #182227; --ink: #e9eef0; --muted: #9eadb3; --line: #2a373d;
+  --accent: #e07b93; --accent-ink: #1a0f13; --accent-soft: #3a2229;
+  --teal: #6fb5b8; --teal-soft: #1d3234; --violet-soft: #26233a; --sand: #d6b46e; --sand-soft: #2b2822;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+button { font: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Header */
+header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; align-items: center; gap: 20px; padding-block: 14px; }
+.logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.logo b { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: 0.14em; }
+.logo span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+nav.main { display: flex; gap: 22px; margin-left: auto; font-weight: 500; }
+nav.main a { text-decoration: none; color: var(--muted); }
+nav.main a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 10px 18px; font-weight: 600; border: 1px solid transparent; text-decoration: none; white-space: nowrap; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-sm { padding: 7px 13px; font-size: 13px; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 12px; font-variant-numeric: tabular-nums; padding: 0 6px; }
+.staff-link { font-size: 13px; font-weight: 600; color: var(--teal); text-decoration: none; border: 1px solid var(--teal); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+
+/* Hero */
+.hero { padding-block: 56px 40px; }
+.hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+.crumbs { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.02; font-weight: 600; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { max-width: 52ch; color: var(--muted); font-size: 17px; margin: 18px 0 26px; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.facts div { background: var(--surface); padding: 20px 18px; }
+.facts strong { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 13px; color: var(--muted); }
+.facts .wide { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; }
+.facts .wide svg { flex: none; }
+
+/* Steps */
+.steps { border-block: 1px solid var(--line); background: var(--surface); }
+.steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.steps li { padding-block: 22px; padding-right: 20px; display: flex; gap: 12px; align-items: flex-start; }
+.steps li + li { border-left: 1px solid var(--line); padding-left: 20px; }
+.steps .n { font-family: var(--font-display); font-weight: 700; color: var(--accent); font-size: 14px; padding-top: 2px; }
+.steps b { display: block; }
+.steps small { color: var(--muted); font-size: 13px; }
+
+/* Catalogue */
+.catalogue { padding-block: 48px 64px; }
+.cat-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.cat-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; }
+.cat-head p { margin: 6px 0 0; color: var(--muted); }
+.sort { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.sort select, .field input, .field select, .field textarea, .tbl input, .tbl select { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; display: inline-flex; gap: 8px; align-items: center; }
+.chip small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip[aria-pressed="true"] small { color: inherit; opacity: .7; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.visual { position: relative; aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; color: var(--ink); }
+.visual svg { width: 42%; height: auto; opacity: .85; }
+.v-labios { background: var(--accent-soft); color: var(--accent); }
+.v-nariz, .v-armonizacion { background: var(--violet-soft); }
+.v-toxina { background: var(--sand-soft); }
+.v-dental { background: var(--teal-soft); color: var(--teal); }
+.badge { position: absolute; top: 12px; left: 12px; background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 5px 10px; border-radius: 999px; }
+.card .body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+.card h3 { font-size: 19px; font-weight: 600; line-height: 1.2; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+.specs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.specs li { display: inline-flex; gap: 6px; align-items: center; }
+.specs li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; }
+.price-row { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.price { font-family: var(--font-display); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.price small { display: block; font-family: var(--font-body); font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.price s { font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.add { border-radius: 999px; padding: 9px 14px; font-weight: 600; font-size: 14px; border: 1px solid var(--accent); background: transparent; color: var(--accent); }
+.add:hover { background: var(--accent-soft); }
+.add[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.note { font-size: 13px; color: var(--muted); margin-top: 26px; max-width: 70ch; }
+
+/* Tray */
+.tray { position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100%); background: var(--surface); border-left: 1px solid var(--line); z-index: 40; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .25s ease; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); box-shadow: -20px 0 40px rgb(0 0 0 / .08); }
+.tray.open { transform: none; }
+.tray > header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.tray h2 { font-size: 20px; font-weight: 600; }
+.tray .x { background: none; border: 0; font-size: 26px; line-height: 1; color: var(--muted); }
+.tray .items { flex: 1; overflow: auto; padding: 8px 20px; }
+.tray .item { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.tray .item b { font-weight: 600; display: block; }
+.tray .item span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tray .item button { background: none; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; padding: 0; align-self: center; }
+.tray .empty { color: var(--muted); padding: 24px 0; }
+.tray > footer { padding: 16px 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.tray .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.total { display: flex; justify-content: space-between; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tray label, .field label { font-size: 12px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px; }
+.tray input, .tray textarea { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.tray textarea { min-height: 96px; font-size: 13px; resize: vertical; }
+.tray .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.tray .row .btn { flex: 1; justify-content: center; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+.scrim { position: fixed; inset: 0; background: rgb(0 0 0 / .35); z-index: 35; }
+
+/* Footer */
+footer.site { background: var(--ink); color: var(--bg); padding-block: 48px 28px; }
+footer.site .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; }
+footer.site h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 12px; opacity: .7; font-weight: 600; }
+footer.site ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 14px; }
+footer.site a { text-decoration: none; opacity: .9; }
+footer.site .logo b { color: var(--bg); }
+footer.site .legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgb(127 127 127 / .35); font-size: 12px; opacity: .7; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.todo { border-bottom: 1px dashed currentColor; opacity: .75; }
+
+/* Panel */
+.panel { padding-block: 28px 64px; }
+.panel-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.panel-head h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; }
+.panel-head p { margin: 4px 0 0; color: var(--muted); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.tab { background: none; border: 0; padding: 10px 16px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 24px; }
+.stats div { background: var(--surface); padding: 16px 18px; min-width: 0; }
+.stats strong { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.agenda { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
+.box h2 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+.day { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 8px 4px; text-align: center; line-height: 1.2; }
+.day small { display: block; font-size: 11px; color: var(--muted); text-transform: capitalize; }
+.day b { display: block; font-family: var(--font-display); font-size: 18px; font-variant-numeric: tabular-nums; }
+.day i { font-style: normal; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.day[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.day[aria-pressed="true"] small, .day[aria-pressed="true"] i { color: inherit; opacity: .75; }
+.appt { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.appt .t { font-family: var(--font-display); font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; }
+.appt b { display: block; }
+.appt .meta { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.appt .acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.appt.is-cancelada .t, .appt.is-cancelada b { text-decoration: line-through; opacity: .6; }
+.status { border-radius: 999px; border: 1px solid var(--line); padding: 5px 10px; font-size: 12px; font-weight: 600; background: var(--bg); }
+.status.pendiente { background: var(--sand-soft); color: var(--sand); }
+.status.confirmada { background: var(--teal-soft); color: var(--teal); }
+.status.atendida { background: var(--bg); color: var(--muted); }
+.status.cancelada { background: var(--accent-soft); color: var(--accent); }
+.linkbtn { background: none; border: 0; padding: 4px; color: var(--muted); font-size: 12px; text-decoration: underline; }
+.linkbtn.danger { color: var(--accent); }
+.muted { color: var(--muted); }
+.form { display: grid; gap: 12px; }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field input, .field select, .field textarea { width: 100%; }
+.msg { font-size: 13px; margin: 0; min-height: 1.2em; }
+.msg.err { color: var(--accent); }
+.msg.ok { color: var(--teal); }
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.tbl { width: 100%; border-collapse: collapse; min-width: 760px; }
+.tbl th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl input[type="number"] { width: 120px; font-variant-numeric: tabular-nums; }
+.tbl .name { font-weight: 600; }
+.tbl .sub { font-size: 12px; color: var(--muted); }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.banner { background: var(--sand-soft); color: var(--ink); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.gate { max-width: 520px; margin: 40px auto; text-align: center; }
+.gate p { color: var(--muted); }
+.new-tr { margin-top: 24px; }
+.new-tr .form { grid-template-columns: 2fr 1fr 1fr; align-items: end; }
+.new-tr .form .full { grid-column: 1 / -1; }
+
+@media (max-width: 900px) {
+  nav.main { display: none; }
+  header.site .wrap { gap: 10px; }
+  .logo { margin-right: auto; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .steps ol { grid-template-columns: 1fr 1fr; }
+  .steps li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  footer.site .cols { grid-template-columns: 1fr 1fr; }
+  .agenda { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .new-tr .form { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .logo span, .hide-sm { display: none; }
+  .btn { padding: 9px 14px; }
+  .hero { padding-block: 32px 28px; }
+  .steps ol { grid-template-columns: 1fr; }
+  .steps li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .facts strong { font-size: 22px; }
+  footer.site .cols { grid-template-columns: 1fr; }
+  .appt { grid-template-columns: 50px minmax(0, 1fr); }
+  .appt .acts { grid-column: 1 / -1; justify-content: flex-start; }
+  .days { gap: 4px; }
+  .day b { font-size: 15px; }
+  .new-tr .form, .form .two { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .tray { transition: none; } }
+</style>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#"><b>ALBAR</b><span>Clínica dental y estética</span></a>
+    <nav class="main" aria-label="Principal" data-public>
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="staff-link" id="staff-link" href="#panel" hidden>Panel interno</a>
+    <a class="btn btn-ghost hide-sm" id="eval-top" href="#tratamientos" data-public>Agendar evaluación</a>
+    <button class="btn btn-primary" id="open-tray" aria-controls="tray" data-public>Mi reserva <span class="count" id="count">0</span></button>
+    <a class="btn btn-ghost" href="#" id="back-site" hidden>Ver sitio</a>
+  </div>
+</header>
+
+<main id="public">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="crumbs">Inicio / Tratamientos</div>
+        <h1>Armonía facial y sonrisa, <em>en un mismo lugar.</em></h1>
+        <p class="lead">Rinomodelación, labios y ácido hialurónico realizados por profesionales de la salud. Cada tratamiento parte con una evaluación para definir dosis, zonas y expectativas reales.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#tratamientos">Ver tratamientos</a>
+          <button class="btn btn-ghost" id="eval-btn">Agendar evaluación</button>
+        </div>
+      </div>
+      <div class="facts" aria-label="Datos de los tratamientos">
+        <div><strong>30–45</strong><span>minutos por sesión</span></div>
+        <div><strong>1 ml</strong><span>jeringa estándar de ácido hialurónico</span></div>
+        <div><strong>9–18</strong><span>meses de duración según zona</span></div>
+        <div class="wide">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Ácido hialurónico reversible con hialuronidasa. Control gratuito a los 15 días en tratamientos de relleno.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="como-funciona" aria-label="Cómo funciona">
+    <div class="wrap">
+      <ol>
+        <li><span class="n">1</span><div><b>Evaluación</b><small>Revisamos tu rostro o sonrisa y tus objetivos.</small></div></li>
+        <li><span class="n">2</span><div><b>Plan y presupuesto</b><small>Zonas, cantidad de producto y valor final.</small></div></li>
+        <li><span class="n">3</span><div><b>Tratamiento</b><small>Con anestesia tópica, en la misma consulta.</small></div></li>
+        <li><span class="n">4</span><div><b>Control</b><small>Revisión a los 15 días para ajustar si hace falta.</small></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="catalogue" id="tratamientos">
+    <div class="wrap">
+      <div class="cat-head">
+        <div>
+          <h2>Tratamientos</h2>
+          <p id="result-count">12 tratamientos</p>
+        </div>
+        <label class="sort" for="sort">Ordenar
+          <select id="sort">
+            <option value="featured">Destacados</option>
+            <option value="asc">Precio: menor a mayor</option>
+            <option value="desc">Precio: mayor a menor</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Precios referenciales en pesos chilenos. El valor final se confirma en la evaluación según la cantidad de producto que necesites.</p>
+    </div>
+  </section>
+</main>
+
+<main id="panel" class="panel" hidden>
+  <div class="wrap">
+    <div id="gate" class="gate" hidden>
+      <h1>Panel interno</h1>
+      <p>Esta sección es solo para el equipo de ALBAR. Si trabajas en la clínica, pide acceso de edición a quien administra la página.</p>
+      <a class="btn btn-primary" href="#">Volver al sitio</a>
+    </div>
+    <div id="staff" hidden>
+      <div class="panel-head">
+        <div>
+          <h1>Panel interno</h1>
+          <p id="sync-note">Conectando con los datos…</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-agenda" aria-selected="true" aria-controls="view-agenda">Agenda</button>
+        <button class="tab" role="tab" id="tab-trat" aria-selected="false" aria-controls="view-trat">Tratamientos y precios</button>
+      </div>
+
+      <section id="view-agenda" role="tabpanel" aria-labelledby="tab-agenda">
+        <div class="stats">
+          <div><span>Hoy</span><strong id="st-today">0</strong></div>
+          <div><span>Por confirmar</span><strong id="st-pending">0</strong></div>
+          <div><span>Próximos 7 días</span><strong id="st-week">0</strong></div>
+          <div><span>Ingreso estimado 7 días</span><strong id="st-income">$0</strong></div>
+        </div>
+        <div class="agenda">
+          <div class="box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+              <h2 id="day-title" style="margin:0">Hoy</h2>
+              <input type="date" id="day-pick" aria-label="Elegir fecha" style="padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)">
+            </div>
+            <div class="days" id="days"></div>
+            <div id="appts"></div>
+          </div>
+          <div class="box">
+            <h2>Nueva reserva</h2>
+            <form class="form" id="new-appt">
+              <div class="field"><label for="na-name">Paciente</label><input id="na-name" required placeholder="Nombre y apellido"></div>
+              <div class="field"><label for="na-phone">Teléfono</label><input id="na-phone" inputmode="tel" placeholder="+56 9 …"></div>
+              <div class="field"><label for="na-tr">Tratamiento</label><select id="na-tr" required></select></div>
+              <div class="two">
+                <div class="field"><label for="na-date">Fecha</label><input type="date" id="na-date" required></div>
+                <div class="field"><label for="na-time">Hora</label><input type="time" id="na-time" step="900" required value="10:00"></div>
+              </div>
+              <div class="field"><label for="na-note">Nota</label><input id="na-note" placeholder="Ej: llegó por Instagram, 1 ml"></div>
+              <button class="btn btn-primary" type="submit" id="na-submit">Guardar reserva</button>
+              <p class="msg" id="na-msg" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-trat" role="tabpanel" aria-labelledby="tab-trat" hidden>
+        <div class="banner" id="seed-banner" hidden>
+          <span>El catálogo todavía no está guardado. Guárdalo para poder editar precios desde aquí.</span>
+          <button class="btn btn-primary btn-sm" id="seed-btn">Guardar catálogo inicial</button>
+        </div>
+        <p class="muted" style="margin-top:0">Lo que cambies aquí se ve al instante en el catálogo público. Desactiva un tratamiento para ocultarlo sin borrarlo.</p>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Tratamiento</th><th>Precio</th><th>Precio antes</th><th>Etiqueta</th><th>Visible</th><th></th></tr></thead>
+            <tbody id="tr-rows"></tbody>
+          </table>
+        </div>
+        <div class="box new-tr">
+          <h2>Agregar tratamiento</h2>
+          <form class="form" id="new-tr">
+            <div class="field"><label for="nt-name">Nombre</label><input id="nt-name" required placeholder="Ej: Bioestimulador de colágeno"></div>
+            <div class="field"><label for="nt-cat">Categoría</label><select id="nt-cat"></select></div>
+            <div class="field"><label for="nt-price">Precio (CLP)</label><input id="nt-price" type="number" min="0" step="1000" required></div>
+            <div class="field full"><label for="nt-desc">Descripción corta</label><input id="nt-desc" placeholder="Qué corrige y cómo se ve el resultado"></div>
+            <div class="field full"><label for="nt-specs">Datos (separados por coma)</label><input id="nt-specs" placeholder="30 min, 1 ml, 12 meses"></div>
+            <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <button class="btn btn-primary" type="submit" id="nt-submit">Agregar al catálogo</button>
+              <p class="msg" id="nt-msg" role="status"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site" id="contacto" data-public>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#"><b>ALBAR</b></a>
+        <p style="opacity:.75;font-size:14px;max-width:34ch">Clínica dental y estética. Odontología, armonización facial y labios.</p>
+      </div>
+      <div>
+        <h4>Tratamientos</h4>
+        <ul>
+          <li><a href="#tratamientos" data-go="nariz">Rinomodelación</a></li>
+          <li><a href="#tratamientos" data-go="labios">Labios</a></li>
+          <li><a href="#tratamientos" data-go="armonizacion">Ácido hialurónico</a></li>
+          <li><a href="#tratamientos" data-go="dental">Dental</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><span class="todo">WhatsApp: +56 9 ____ ____</span></li>
+          <li><span class="todo">correo@albar.cl</span></li>
+          <li><span class="todo">Dirección, comuna</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horario</h4>
+        <ul>
+          <li><span class="todo">Lun–Vie 10:00–19:00</span></li>
+          <li><span class="todo">Sáb 10:00–14:00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 ALBAR Clínica Dental y Estética</span>
+      <span>Los resultados varían según cada paciente. Tratamientos realizados por profesionales de la salud.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="tray" id="tray" aria-label="Mi reserva" aria-hidden="true">
+  <header>
+    <h2>Mi reserva</h2>
+    <button class="x" id="close-tray" aria-label="Cerrar">×</button>
+  </header>
+  <div class="items" id="items"></div>
+  <footer>
+    <div class="total"><span>Total referencial</span><span id="total">$0</span></div>
+    <div class="two">
+      <div><label for="pt-name">Tu nombre</label><input id="pt-name" autocomplete="name"></div>
+      <div><label for="pt-when">Día preferido</label><input id="pt-when" placeholder="Ej: martes tarde"></div>
+    </div>
+    <label for="msg">Mensaje para agendar</label>
+    <textarea id="msg" readonly></textarea>
+    <div class="row">
+      <a class="btn btn-primary" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="btn btn-ghost" id="copy">Copiar mensaje</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </footer>
+</aside>
+
+<script>
+// Cambia este número por el WhatsApp de la clínica (solo dígitos, con 56). Ej: "56912345678"
+const WHATSAPP = "";
+
+const CATS = { todos: "Todos", nariz: "Nariz", labios: "Labios", armonizacion: "Ácido hialurónico", toxina: "Toxina botulínica", dental: "Dental" };
+const STATUSES = ["pendiente", "confirmada", "atendida", "cancelada"];
+
+const ICONS = {
+  labios: '<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20C12 9 20 5 26 9c3 2 4 2 6 0 2 2 3 2 6 0 6-4 14 0 23 11"/><path d="M3 20c10 2 20 2 29 1 9 1 19 1 29-1"/><path d="M3 20c9 11 19 16 29 16s20-5 29-16"/></svg>',
+  nariz: '<svg viewBox="0 0 48 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4c0 14 4 26 14 38 4 5 2 10-4 10h-6"/><path d="M22 52c-3 0-6 2-6 5"/><path d="M30 46c-4 0-6 3-6 6"/></svg>',
+  armonizacion: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6c9 12 16 21 16 31a16 16 0 0 1-32 0c0-10 7-19 16-31z"/><path d="M26 40a7 7 0 0 0 6 6"/></svg>',
+  toxina: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 8l12 12"/><path d="M50 14l-8 8"/><rect x="18" y="20" width="14" height="32" rx="2" transform="rotate(45 25 36)"/><path d="M14 50l-8 8"/><path d="M30 26l4 4M25 31l4 4M20 36l4 4"/></svg>',
+  dental: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8c-8 0-12 6-12 14 0 9 4 12 6 20 2 9 3 16 8 16 4 0 4-12 10-12s6 12 10 12c5 0 6-7 8-16 2-8 6-11 6-20 0-8-4-14-12-14-6 0-8 3-12 3s-6-3-12-3z"/></svg>'
+};
+
+// Catálogo de respaldo: se muestra a visitantes sin acceso a los datos y antes de que carguen.
+// Los precios reales se editan desde el Panel interno.
+const DEFAULT_CATALOG = [
+  { id: "rino", cat: "nariz", name: "Rinomodelación", desc: "Corrige el dorso, eleva la punta y suaviza la giba sin cirugía.", specs: ["30 min", "1 ml", "12–18 meses"], price: 250000, was: 290000, badge: "Más pedido", order: 1 },
+  { id: "lips-perfilado", cat: "labios", name: "Perfilado de labios", desc: "Define el contorno y el arco de cupido con resultado natural.", specs: ["30 min", "1 ml", "9–12 meses"], price: 220000, badge: "Más pedido", order: 2 },
+  { id: "lips-volumen", cat: "labios", name: "Aumento de labios", desc: "Volumen y proyección a medida, con técnica por capas.", specs: ["40 min", "1–1,5 ml", "9–12 meses"], price: 240000, order: 3 },
+  { id: "lips-hidra", cat: "labios", name: "Hidratación de labios", desc: "Ácido hialurónico de baja densidad para labios secos, sin cambiar su forma.", specs: ["20 min", "1 ml", "6 meses"], price: 160000, order: 4 },
+  { id: "ah-menton", cat: "armonizacion", name: "Proyección de mentón", desc: "Mejora el perfil y el equilibrio entre nariz, labios y mentón.", specs: ["30 min", "1–2 ml", "12–18 meses"], price: 230000, order: 5 },
+  { id: "ah-ojeras", cat: "armonizacion", name: "Relleno de ojeras", desc: "Atenúa el surco lagrimal y la sombra bajo los ojos.", specs: ["30 min", "1 ml", "12 meses"], price: 240000, order: 6 },
+  { id: "ah-surcos", cat: "armonizacion", name: "Surcos nasogenianos", desc: "Suaviza los pliegues entre la nariz y la comisura de la boca.", specs: ["30 min", "1 ml", "9–12 meses"], price: 210000, order: 7 },
+  { id: "ah-mandibula", cat: "armonizacion", name: "Marcación mandibular", desc: "Define el ángulo y el borde de la mandíbula.", specs: ["45 min", "2–4 ml", "12–18 meses"], price: 390000, was: 440000, order: 8 },
+  { id: "botox-3", cat: "toxina", name: "Toxina botulínica 3 zonas", desc: "Frente, entrecejo y patas de gallo en una sesión.", specs: ["20 min", "Efecto en 7–14 días", "4–6 meses"], price: 180000, order: 9 },
+  { id: "blanqueamiento", cat: "dental", name: "Blanqueamiento dental", desc: "Aclara varios tonos combinando sesión en clínica y cubetas.", specs: ["60 min", "2 sesiones"], price: 150000, order: 10 },
+  { id: "carillas", cat: "dental", name: "Carillas de resina", desc: "Diseño de sonrisa para corregir forma, color y pequeñas separaciones.", specs: ["Por pieza", "Sin desgaste mayor"], price: 90000, from: true, order: 11 },
+  { id: "limpieza", cat: "dental", name: "Limpieza dental", desc: "Destartraje y pulido para mantener encías y dientes sanos.", specs: ["45 min", "Cada 6 meses"], price: 35000, order: 12 }
+];
+const EVAL = { id: "evaluacion", cat: "todos", name: "Evaluación inicial", price: 15000 };
+
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = n => "$" + (Number(n) || 0).toLocaleString("es-CL");
+const $ = id => document.getElementById(id);
+const isoDay = d => d.toLocaleDateString("sv-SE");
+const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return isoDay(d); };
+const TODAY = isoDay(new Date());
+
+const S = {
+  db: null, isStaff: false,
+  catalog: DEFAULT_CATALOG, catalogSaved: false,
+  reservas: [], reservasLoaded: false,
+  filter: "todos", sort: "featured", picked: new Map(),
+  day: TODAY, tab: "agenda", confirmDelete: null
+};
+
+const sanitizeT = d => ({
+  id: d.id, cat: CATS[d.cat] && d.cat !== "todos" ? d.cat : "armonizacion",
+  name: String(d.name || "Tratamiento"), desc: String(d.desc || ""),
+  specs: Array.isArray(d.specs) ? d.specs.map(String) : [],
+  price: Number(d.price) || 0, was: Number(d.was) || 0, from: !!d.from,
+  badge: d.badge ? String(d.badge) : "", active: d.active !== false, order: Number(d.order) || 999
+});
+const sortedCatalog = () => S.catalog.map(sanitizeT).sort((a, b) => a.order - b.order);
+const publicCatalog = () => sortedCatalog().filter(t => t.active);
+
+/* ---------- Public catalogue ---------- */
+function renderChips() {
+  const list = publicCatalog();
+  $("chips").innerHTML = Object.entries(CATS).map(([k, label]) => {
+    const n = k === "todos" ? list.length : list.filter(t => t.cat === k).length;
+    if (k !== "todos" && !n) return "";
+    return `<button class="chip" data-cat="${k}" aria-pressed="${k === S.filter}">${label} <small>${n}</small></button>`;
+  }).join("");
+}
+function renderGrid() {
+  let list = publicCatalog().filter(t => S.filter === "todos" || t.cat === S.filter);
+  if (S.sort === "asc") list.sort((a, b) => a.price - b.price);
+  if (S.sort === "desc") list.sort((a, b) => b.price - a.price);
+  $("result-count").textContent = `${list.length} ${list.length === 1 ? "tratamiento" : "tratamientos"}`;
+  $("grid").innerHTML = list.map(t => {
+    const on = S.picked.has(t.id);
+    return `<article class="card">
+      <div class="visual v-${t.cat}">${t.badge ? `<span class="badge">${esc(t.badge)}</span>` : ""}${ICONS[t.cat] || ICONS.armonizacion}</div>
+      <div class="body">
+        <span class="tag">${CATS[t.cat]}</span>
+        <h3>${esc(t.name)}</h3>
+        <p>${esc(t.desc)}</p>
+        <ul class="specs">${t.specs.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+        <div class="price-row">
+          <div class="price">${t.from ? "<small>Desde</small>" : ""}${fmt(t.price)}${t.was > t.price ? `<s>${fmt(t.was)}</s>` : ""}</div>
+          <button class="add" data-id="${esc(t.id)}" aria-pressed="${on}">${on ? "Agregado ✓" : "Agendar"}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("") || `<p class="muted">No hay tratamientos en esta categoría.</p>`;
+}
+function renderTray() {
+  const items = [...S.picked.values()];
+  $("count").textContent = items.length;
+  $("items").innerHTML = items.length
+    ? items.map(t => `<div class="item"><div><b>${esc(t.name)}</b><span>${t.from ? "desde " : ""}${fmt(t.price)}</span></div><button data-remove="${esc(t.id)}">Quitar</button></div>`).join("")
+    : `<p class="empty">Aún no eliges tratamientos. Toca “Agendar” en los que te interesan o pide una evaluación.</p>`;
+  const total = items.reduce((s, t) => s + t.price, 0);
+  $("total").textContent = fmt(total);
+  const name = $("pt-name").value.trim(), when = $("pt-when").value.trim();
+  const msg = items.length
+    ? `Hola ALBAR, quiero agendar:\n${items.map(t => `• ${t.name} (${t.from ? "desde " : ""}${fmt(t.price)})`).join("\n")}\n\nTotal referencial: ${fmt(total)}\nMi nombre: ${name}\nDía preferido: ${when}`
+    : "";
+  $("msg").value = msg;
+  const wa = $("wa");
+  if (WHATSAPP && msg) {
+    wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    wa.removeAttribute("aria-disabled");
+    $("hint").textContent = "Se abrirá WhatsApp con tu mensaje listo. La clínica confirma la hora por ahí.";
+  } else {
+    wa.removeAttribute("href");
+    wa.setAttribute("aria-disabled", "true");
+    $("hint").textContent = WHATSAPP ? "Elige al menos un tratamiento." : "Vista previa: falta configurar el número de WhatsApp de la clínica.";
+  }
+}
+function findT(id) { return id === EVAL.id ? EVAL : publicCatalog().find(x => x.id === id); }
+function toggle(id) {
+  const t = findT(id);
+  if (S.picked.has(id)) S.picked.delete(id); else if (t) S.picked.set(id, t);
+  renderGrid(); renderTray();
+}
+function renderPublic() { renderChips(); renderGrid(); renderTray(); }
+
+const tray = $("tray"), scrim = $("scrim");
+function openTray() { tray.classList.add("open"); tray.setAttribute("aria-hidden", "false"); scrim.hidden = false; $("close-tray").focus(); }
+function closeTray() { tray.classList.remove("open"); tray.setAttribute("aria-hidden", "true"); scrim.hidden = true; }
+
+/* ---------- Panel ---------- */
+function renderPanel() {
+  $("gate").hidden = S.isStaff;
+  $("staff").hidden = !S.isStaff;
+  if (!S.isStaff) return;
+  $("tab-agenda").setAttribute("aria-selected", S.tab === "agenda");
+  $("tab-trat").setAttribute("aria-selected", S.tab === "trat");
+  $("view-agenda").hidden = S.tab !== "agenda";
+  $("view-trat").hidden = S.tab !== "trat";
+  renderAgenda(); renderTreatments();
+}
+
+function renderAgenda() {
+  const active = S.reservas.filter(r => r.estado !== "cancelada");
+  const weekEnd = addDays(TODAY, 6);
+  const week = active.filter(r => r.fecha >= TODAY && r.fecha <= weekEnd);
+  $("st-today").textContent = active.filter(r => r.fecha === TODAY).length;
+  $("st-pending").textContent = S.reservas.filter(r => r.estado === "pendiente" && r.fecha >= TODAY).length;
+  $("st-week").textContent = week.length;
+  $("st-income").textContent = fmt(week.reduce((s, r) => s + (Number(r.precio) || 0), 0));
+
+  $("day-pick").value = S.day;
+  const d = new Date(S.day + "T12:00:00");
+  const label = d.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" });
+  $("day-title").textContent = S.day === TODAY ? `Hoy, ${label}` : label.charAt(0).toUpperCase() + label.slice(1);
+
+  const start = S.day < TODAY ? S.day : (S.day > addDays(TODAY, 6) ? S.day : TODAY);
+  $("days").innerHTML = Array.from({ length: 7 }, (_, i) => {
+    const iso = addDays(start, i);
+    const dd = new Date(iso + "T12:00:00");
+    const n = active.filter(r => r.fecha === iso).length;
+    return `<button class="day" data-day="${iso}" aria-pressed="${iso === S.day}"><small>${dd.toLocaleDateString("es-CL", { weekday: "short" }).replace(".", "")}</small><b>${dd.getDate()}</b><i>${n ? n + " res." : "—"}</i></button>`;
+  }).join("");
+
+  const list = S.reservas.filter(r => r.fecha === S.day).sort((a, b) => String(a.hora).localeCompare(String(b.hora)));
+  if (!S.reservasLoaded) { $("appts").innerHTML = `<p class="muted">Cargando reservas…</p>`; return; }
+  $("appts").innerHTML = list.length ? list.map(r => {
+    const st = STATUSES.includes(r.estado) ? r.estado : "pendiente";
+    const confirming = S.confirmDelete === r.id;
+    return `<div class="appt is-${st}">
+      <span class="t">${esc(r.hora)}</span>
+      <div><b>${esc(r.paciente)}</b><div class="meta">${esc(r.tratamiento)} · ${fmt(r.precio)}${r.telefono ? " · " + esc(r.telefono) : ""}${r.nota ? " · " + esc(r.nota) : ""}</div></div>
+      <div class="acts">
+        <select class="status ${st}" data-status="${esc(r.id)}" aria-label="Estado de la reserva">${STATUSES.map(s => `<option value="${s}" ${s === st ? "selected" : ""}>${s[0].toUpperCase() + s.slice(1)}</option>`).join("")}</select>
+        ${confirming
+          ? `<button class="linkbtn danger" data-del-yes="${esc(r.id)}">Sí, eliminar</button><button class="linkbtn" data-del-no>No</button>`
+          : `<button class="linkbtn" data-del="${esc(r.id)}">Eliminar</button>`}
+      </div>
+    </div>`;
+  }).join("") : `<p class="muted" style="border-top:1px solid var(--line);padding-top:14px;margin:0">No hay reservas este día. Agrega una con el formulario de la derecha.</p>`;
+}
+
+function renderTreatmentSelect() {
+  const sel = $("na-tr"), cur = sel.value;
+  sel.innerHTML = [EVAL, ...publicCatalog()].map(t => `<option value="${esc(t.id)}">${esc(t.name)} — ${fmt(t.price)}</option>`).join("");
+  if (cur) sel.value = cur;
+  if (!$("na-date").value) $("na-date").value = S.day;
+}
+
+function renderTreatments() {
+  $("seed-banner").hidden = S.catalogSaved || !S.db;
+  const locked = !S.catalogSaved;
+  $("tr-rows").innerHTML = sortedCatalog().map(t => `<tr data-row="${esc(t.id)}">
+    <td><div class="name">${esc(t.name)}</div><div class="sub">${CATS[t.cat]}</div></td>
+    <td><input type="number" min="0" step="1000" value="${t.price}" data-f="price" aria-label="Precio de ${esc(t.name)}" ${locked ? "disabled" : ""}></td>
+    <td><input type="number" min="0" step="1000" value="${t.was || ""}" placeholder="—" data-f="was" aria-label="Precio antes de ${esc(t.name)}" ${locked ? "disabled" : ""}></td>
+    <td><input value="${esc(t.badge)}" placeholder="Ej: Más pedido" data-f="badge" aria-label="Etiqueta de ${esc(t.name)}" style="width:140px" ${locked ? "disabled" : ""}></td>
+    <td><label class="switch"><input type="checkbox" data-f="active" ${t.active ? "checked" : ""} ${locked ? "disabled" : ""}> ${t.active ? "Sí" : "No"}</label></td>
+    <td><button class="btn btn-ghost btn-sm" data-save="${esc(t.id)}" disabled>Guardar</button></td>
+  </tr>`).join("");
+  renderTreatmentSelect();
+}
+
+function setSync(text) { $("sync-note").textContent = text; }
+
+/* ---------- Data ---------- */
+async function boot() {
+  renderPublic(); route();
+  const use = window.claude?.use;
+  if (!use) return;
+  const [db, user] = await Promise.all([use("db"), use("user")]);
+  S.db = db;
+  S.isStaff = (await user?.canEdit()) ?? false;
+  $("staff-link").hidden = !S.isStaff;
+  if (!db) { renderPanel(); return; }
+
+  db.collection("catalogo").onSnapshot(snap => {
+    if (!snap.empty) { S.catalog = snap.docs.map(d => ({ ...d.data(), id: d.id })); S.catalogSaved = true; }
+    else if (!snap.metadata.fromCache) { S.catalog = DEFAULT_CATALOG; S.catalogSaved = false; }
+    for (const id of [...S.picked.keys()]) if (id !== EVAL.id && !findT(id)) S.picked.delete(id);
+    renderPublic(); if (S.isStaff) renderTreatments();
+  }, () => {});
+
+  if (S.isStaff) {
+    const timer = setTimeout(() => setSync("No se pudo conectar todavía con las reservas. Revisa tu conexión."), 10000);
+    db.collection("reservas").onSnapshot(snap => {
+      S.reservas = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+      S.reservasLoaded = true;
+      if (!snap.metadata.fromCache) { clearTimeout(timer); setSync("Datos al día. Los cambios se guardan solos y los ve todo el equipo."); }
+      renderAgenda();
+    }, e => { clearTimeout(timer); S.reservasLoaded = true; setSync("No se pudieron cargar las reservas (" + e.code + ")."); renderAgenda(); });
+  }
+  renderPanel();
+}
+
+async function addReserva(ev) {
+  ev.preventDefault();
+  const msg = $("na-msg");
+  if (!S.db) { msg.className = "msg err"; msg.textContent = "Las reservas solo se guardan con la página abierta en Claude."; return; }
+  const t = findT($("na-tr").value);
+  const doc = {
+    paciente: $("na-name").value.trim(), telefono: $("na-phone").value.trim(),
+    tratamientoId: t?.id || "", tratamiento: t?.name || "", precio: t?.price || 0,
+    fecha: $("na-date").value, hora: $("na-time").value, nota: $("na-note").value.trim(),
+    estado: "pendiente", creada: new Date().toISOString()
+  };
+  if (!doc.paciente || !doc.fecha || !doc.hora) { msg.className = "msg err"; msg.textContent = "Completa paciente, fecha y hora."; return; }
+  $("na-submit").disabled = true;
+  try {
+    await S.db.collection("reservas").add(doc);
+    msg.className = "msg ok"; msg.textContent = `Reserva guardada: ${doc.paciente}, ${doc.hora}.`;
+    $("na-name").value = ""; $("na-phone").value = ""; $("na-note").value = "";
+    S.day = doc.fecha; renderAgenda();
+  } catch (e) {
+    msg.className = "msg err"; msg.textContent = e?.code === "quota_exceeded" ? "Se llenó el espacio de datos. Elimina reservas antiguas." : "No se pudo guardar. Intenta de nuevo.";
+  } finally { $("na-submit").disabled = false; }
+}
+
+async function saveRow(id) {
+  const row = document.querySelector(`[data-row="${CSS.escape(id)}"]`);
+  const btn = row.querySelector("[data-save]");
+  const patch = {
+    price: Number(row.querySelector('[data-f="price"]').value) || 0,
+    was: Number(row.querySelector('[data-f="was"]').value) || 0,
+    badge: row.querySelector('[data-f="badge"]').value.trim(),
+    active: row.querySelector('[data-f="active"]').checked
+  };
+  btn.disabled = true; btn.textContent = "Guardando…";
+  try { await S.db.doc("catalogo/" + id).update(patch); btn.textContent = "Guardado ✓"; }
+  catch { btn.textContent = "Error, reintentar"; btn.disabled = false; }
+}
+
+async function seedCatalog() {
+  const b = $("seed-btn"); b.disabled = true; b.textContent = "Guardando…";
+  try {
+    for (const t of DEFAULT_CATALOG) { const { id, ...rest } = t; await S.db.doc("catalogo/" + id).set({ ...rest, active: true }); }
+  } catch { b.disabled = false; b.textContent = "No se pudo guardar. Reintentar"; }
+}
+
+async function addTreatment(ev) {
+  ev.preventDefault();
+  const msg = $("nt-msg");
+  if (!S.catalogSaved) { msg.className = "msg err"; msg.textContent = "Primero guarda el catálogo inicial."; return; }
+  const name = $("nt-name").value.trim();
+  const slug = name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "tratamiento";
+  const id = slug + "-" + Math.random().toString(36).slice(2, 6);
+  const doc = {
+    name, cat: $("nt-cat").value, price: Number($("nt-price").value) || 0,
+    desc: $("nt-desc").value.trim(),
+    specs: $("nt-specs").value.split(",").map(s => s.trim()).filter(Boolean),
+    active: true, order: Math.max(0, ...S.catalog.map(t => Number(t.order) || 0)) + 1
+  };
+  $("nt-submit").disabled = true;
+  try { await S.db.doc("catalogo/" + id).set(doc); msg.className = "msg ok"; msg.textContent = `${name} ya aparece en el catálogo.`; ev.target.reset(); }
+  catch { msg.className = "msg err"; msg.textContent = "No se pudo agregar. Intenta de nuevo."; }
+  finally { $("nt-submit").disabled = false; }
+}
+
+/* ---------- Routing & events ---------- */
+function route() {
+  const panel = location.hash === "#panel";
+  $("public").hidden = panel;
+  $("panel").hidden = !panel;
+  document.querySelectorAll("[data-public]").forEach(el => el.hidden = panel);
+  $("back-site").hidden = !panel;
+  if (panel) { closeTray(); renderPanel(); window.scrollTo(0, 0); }
+}
+window.addEventListener("hashchange", route);
+
+$("nt-cat").innerHTML = Object.entries(CATS).filter(([k]) => k !== "todos").map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  const chip = t.closest(".chip"); if (chip) { S.filter = chip.dataset.cat; renderChips(); renderGrid(); return; }
+  const add = t.closest(".add"); if (add) { toggle(add.dataset.id); return; }
+  const rm = t.closest("[data-remove]"); if (rm) { toggle(rm.dataset.remove); return; }
+  const go = t.closest("[data-go]"); if (go) { S.filter = go.dataset.go; renderChips(); renderGrid(); }
+  if (t.closest("#eval-btn, #eval-top")) { e.preventDefault(); if (!S.picked.has(EVAL.id)) { S.picked.set(EVAL.id, EVAL); renderTray(); } openTray(); return; }
+  const day = t.closest("[data-day]"); if (day) { S.day = day.dataset.day; $("na-date").value = S.day; renderAgenda(); return; }
+  const del = t.closest("[data-del]"); if (del) { S.confirmDelete = del.dataset.del; renderAgenda(); return; }
+  if (t.closest("[data-del-no]")) { S.confirmDelete = null; renderAgenda(); return; }
+  const yes = t.closest("[data-del-yes]");
+  if (yes) { const id = yes.dataset.delYes; S.confirmDelete = null; S.db?.doc("reservas/" + id).delete().catch(() => setSync("No se pudo eliminar la reserva.")); return; }
+  const save = t.closest("[data-save]"); if (save) { saveRow(save.dataset.save); return; }
+  if (t.closest("#tab-agenda")) { S.tab = "agenda"; renderPanel(); }
+  if (t.closest("#tab-trat")) { S.tab = "trat"; renderPanel(); }
+});
+document.addEventListener("change", e => {
+  const st = e.target.closest("[data-status]");
+  if (st) { const v = st.value; st.className = "status " + v; S.db?.doc("reservas/" + st.dataset.status).update({ estado: v }).catch(() => setSync("No se pudo cambiar el estado.")); }
+  if (e.target.id === "day-pick" && e.target.value) { S.day = e.target.value; $("na-date").value = S.day; renderAgenda(); }
+});
+document.addEventListener("input", e => {
+  const row = e.target.closest("[data-row]");
+  if (row) { const b = row.querySelector("[data-save]"); b.disabled = false; b.textContent = "Guardar"; }
+  if (e.target.id === "pt-name" || e.target.id === "pt-when") renderTray();
+});
+$("open-tray").addEventListener("click", openTray);
+$("close-tray").addEventListener("click", closeTray);
+scrim.addEventListener("click", closeTray);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeTray(); });
+$("sort").addEventListener("change", e => { S.sort = e.target.value; renderGrid(); });
+$("new-appt").addEventListener("submit", addReserva);
+$("new-tr").addEventListener("submit", addTreatment);
+$("seed-btn").addEventListener("click", seedCatalog);
+$("copy").addEventListener("click", async () => {
+  const ta = $("msg");
+  if (!ta.value) { $("hint").textContent = "Elige al menos un tratamiento para armar el mensaje."; return; }
+  try { await navigator.clipboard.writeText(ta.value); $("hint").textContent = "Mensaje copiado. Pégalo en WhatsApp o Instagram."; }
+  catch { ta.select(); $("hint").textContent = "Selecciona el texto y cópialo manualmente."; }
+});
+
+boot();
+</script>
