@@ -1,6 +1,6 @@
 # Magnolia Derm · Web de Reservas y Gestión Clínica
 
-Sitio web de **Magnolia Derm · Centro de Estética & Bienestar** (Medio Oriente 1050, oficina 601, Viña del Mar). El paciente elige un tratamiento (cosmetología clínica, armonización orofacial o procedimientos en pabellón), escoge día y hora y paga un abono online. El equipo administra agendas, fichas clínicas, presupuestos y consentimientos desde el panel interno.
+Sitio web de **Magnolia Derm · Centro de Estética & Bienestar** (1/2 Oriente 1050, oficina 601, Viña del Mar). El paciente elige un tratamiento (cosmetología clínica, armonización orofacial o procedimientos en pabellón), escoge día y hora y paga un abono online. El equipo administra agendas, fichas clínicas, presupuestos y consentimientos desde el panel interno.
 
 ## Partes
 
