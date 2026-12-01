@@ -109,7 +109,7 @@ export async function requireAdmin(): Promise<StaffUser & { kind: "admin" }> {
 }
 
 /** Bloquear o desbloquear los box completos: recepción y los profesionales autorizados. */
-const CHAIR_MANAGERS = ["constanza", "adolfo"];
+const CHAIR_MANAGERS = ["constanza", "constanza-angulo", "odontologa", "adolfo"];
 export function canManageChair(user: StaffUser): boolean {
   return user.kind === "admin" || CHAIR_MANAGERS.includes(user.id);
 }
