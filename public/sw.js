@@ -1,5 +1,5 @@
-// Service worker de ALBAR: permite instalar la app y recibir notificaciones.
-const CACHE = "albar-v2";
+// Service worker de Magnolia Derm: permite instalar la app y recibir notificaciones.
+const CACHE = "magnolia-v1";
 const OFFLINE_URL = "/offline.html";
 
 self.addEventListener("install", (event) => {
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("push", (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch { data = { body: event.data && event.data.text() }; }
-  const title = data.title || "ALBAR";
+  const title = data.title || "Magnolia Derm";
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || "",

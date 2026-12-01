@@ -7,7 +7,7 @@ import { chileToDate } from "./time";
 type CalBooking = Pick<Booking, "id" | "treatmentName" | "professionalName" | "date" | "start" | "end" | "source">;
 
 function event(b: CalBooking) {
-  const title = b.source === "web-maka" && b.professionalName ? `${b.treatmentName} · ${b.professionalName}` : `${b.treatmentName} · ALBAR`;
+  const title = `${b.treatmentName} · ${CLINIC_NAME}`;
   const details = [
     b.professionalName && `Te atiende: ${b.professionalName}`,
     `Lugar: ${CLINIC_NAME}, ${CLINIC_ADDRESS}`,
@@ -36,9 +36,9 @@ function fold(line: string): string {
 export function bookingIcs(b: CalBooking): string {
   const e = event(b);
   const lines = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ALBAR//Reservas//ES", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Magnolia Derm//Reservas//ES", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${b.id}@albar`,
+    `UID:${b.id}@magnoliaderm`,
     `DTSTAMP:${stamp(new Date())}`,
     `DTSTART:${stamp(e.start)}`,
     `DTEND:${stamp(e.end)}`,

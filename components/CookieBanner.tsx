@@ -24,7 +24,7 @@ export default function CookieBanner() {
     <div className="cookies" role="dialog" aria-label="Aviso de cookies">
       <p>
         Usamos cookies necesarias para que el sitio funcione. Si aceptas, también usamos cookies de Meta para medir nuestros
-        anuncios y mostrarte publicidad de ALBAR. <Link href="/privacidad#cookies">Más información</Link>
+        anuncios y mostrarte publicidad de Magnolia Derm. <Link href="/privacidad#cookies">Más información</Link>
       </p>
       <div className="cookies-acts">
         <button className="btn btn-ghost btn-sm" onClick={() => choose("necessary")}>Solo necesarias</button>

@@ -7,14 +7,26 @@ import { photoUrl, summarizeHours } from "@/lib/catalog";
 import MapEmbed from "@/components/MapEmbed";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import { GoogleMapsIcon, WazeIcon } from "@/components/MapIcons";
-import { CLINIC_ADDRESS, baseUrl, clinicWhatsapp, mapsUrl, wazeUrl } from "@/lib/clinic";
+import { CLINIC_ADDRESS, CLINIC_INSTAGRAM, CLINIC_NAME, CLINIC_SUBTITLE, baseUrl, clinicWhatsapp, mapsUrl, wazeUrl } from "@/lib/clinic";
 
 export const dynamic = "force-dynamic";
 
-/** Aseguradoras de la red con las que se gestiona el reembolso (Red Access). */
-const INSURERS: { name: string; img: string; h: number }[] = [
-  { name: "BCI Seguros", img: "bci", h: 26 }, { name: "BICE Vida", img: "bicevida", h: 22 }, { name: "Vida Security", img: "vidasecurity", h: 20 },
-  { name: "Sura", img: "sura", h: 26 }, { name: "Zurich", img: "zurich", h: 32 },
+const SPACES = [
+  {
+    n: "01",
+    title: "Box de Cosmetología Clínica",
+    desc: "Sillón dedicado a evaluación de piel, limpiezas faciales profundas, dermapen, peelings y protocolos personalizados de barrera cutánea.",
+  },
+  {
+    n: "02",
+    title: "Box de Armonización Orofacial",
+    desc: "Segundo sillón clínico liderado por odontóloga para ácido hialurónico, labios, rinomodelación y toxina botulínica con enfoque natural.",
+  },
+  {
+    n: "03",
+    title: "Pabellón de Procedimientos",
+    desc: "Pabellón propio y equipado bajo estrictos estándares sanitarios para procedimientos estéticos avanzados en un entorno boutique privado.",
+  },
 ];
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
@@ -22,23 +34,34 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const [rawItems, team] = await Promise.all([listTreatments({ onlyActive: true }), listProfessionals({ onlyActive: true })]);
   const items = rawItems.map(({ id, name, cat, price, was, fromPrice, badge, photo }) =>
     ({ id, name, cat, price, was, fromPrice, badge, photo }));
-  // Portada: el espino de ALBAR, el equipo (los que tienen foto) y los tratamientos.
-  const slides: Slide[] = [
-    { src: "/brand/hero.jpg", alt: "Logo de ALBAR sobre flores de espino" },
-    ...team.filter(p => p.photo).map(p => ({ src: photoUrl(p.photo), alt: p.name, caption: [p.name, p.title].filter(Boolean).join(" · "), fit: "contain" as const })),
-    { fit: "contain", src: "/img/albar/toxina.jpg", alt: "Frasco de toxina botulínica", caption: "Toxina botulínica" },
-    { fit: "contain", src: "/img/albar/hialuronico.jpg", alt: "Caja de ácido hialurónico", caption: "Ácido hialurónico y rinomodelación" },
-    { fit: "contain", src: "/img/albar/ecografia.jpg", alt: "Ecógrafo portátil junto a una pantalla con imagen de ecografía", caption: "Rellenos guiados por ecografía" },
-    { fit: "contain", src: "/img/albar/piel.jpg", alt: "Piel limpia y uniforme", caption: "Calidad de piel" },
-    { fit: "contain", src: "/img/albar/rejuran.jpg", alt: "Piel luminosa del rostro", caption: "Polinucleótidos Rejuran" },
-    { fit: "contain", src: "/img/albar/maka-chaleco.jpg", alt: "Dra. Makarena Berenguela en la clínica", caption: "Dra. Makarena Berenguela" },
-  ];
-  const wa = clinicWhatsapp("Hola, quiero información sobre un tratamiento en ALBAR.");
 
-  // Ficha de la clínica para Google (aparece en búsquedas locales y mapas).
+  // Portada: identidad oficial de Magnolia Derm + fotos del equipo y tratamientos que se suban desde el panel.
+  const slides: Slide[] = [
+    { src: "/brand/hero.png", alt: "Magnolia Derm · Centro de Estética & Bienestar" },
+    { src: "/brand/og-preview.png", alt: "Magnolia Derm · Cada piel es un mundo diferente", fit: "contain", caption: "Centro de Estética & Bienestar · Viña del Mar" },
+    ...team.filter(p => p.photo).map(p => ({ src: photoUrl(p.photo), alt: p.name, caption: [p.name, p.title].filter(Boolean).join(" · "), fit: "contain" as const })),
+    ...items.filter(t => t.photo).slice(0, 6).map(t => ({ src: photoUrl(t.photo), alt: t.name, caption: t.name, fit: "contain" as const })),
+  ];
+  const wa = clinicWhatsapp("Hola, quiero información sobre un tratamiento en Magnolia Derm.");
+
+  const mainTreatments = items.filter(t => t.cat !== "pabellon" && t.cat !== "dental");
+  const pabellonTreatments = items.filter(t => t.cat === "pabellon" || t.cat === "dental");
+
+  // Ficha del centro para Google (aparece en búsquedas locales y mapas).
   const jsonLd = {
-    "@context": "https://schema.org", "@type": "Dentist", name: "ALBAR Clínica Dental y Estética", url: baseUrl(),
-    image: `${baseUrl()}/brand/hero.jpg`, address: { "@type": "PostalAddress", streetAddress: CLINIC_ADDRESS.split(",").slice(0, -1).join(",").trim(), addressLocality: "Viña del Mar", addressRegion: "Valparaíso", addressCountry: "CL" },
+    "@context": "https://schema.org",
+    "@type": "HealthAndBeautyBusiness",
+    name: `${CLINIC_NAME} · ${CLINIC_SUBTITLE}`,
+    url: baseUrl(),
+    image: `${baseUrl()}/brand/og-preview.png`,
+    sameAs: [CLINIC_INSTAGRAM],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CLINIC_ADDRESS.split(",").slice(0, -1).join(",").trim(),
+      addressLocality: "Viña del Mar",
+      addressRegion: "Valparaíso",
+      addressCountry: "CL",
+    },
     ...(process.env.NEXT_PUBLIC_EMAIL ? { email: process.env.NEXT_PUBLIC_EMAIL } : {}),
   };
 
@@ -50,7 +73,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         <section className="hero stacked">
           <div className="wrap">
             <div>
-              <h1>Armonización <em>orofacial</em></h1>
+              <p className="tag" style={{ marginBottom: 10 }}>{CLINIC_SUBTITLE} · Viña del Mar</p>
+              <h1>Cada piel es un <em>mundo diferente</em></h1>
+              <p className="lead">Cosmetología clínica, armonización orofacial y procedimientos en pabellón, con un enfoque cálido, personalizado y profesional.</p>
               <div className="ctas">
                 <a className="btn btn-primary" href="#tratamientos">Ver tratamientos</a>
                 <Link className="btn btn-ghost" href="/reservar/evaluacion">Agendar evaluación</Link>
@@ -85,12 +110,32 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
         <section className="catalogue" id="tratamientos">
           <div className="wrap">
-            {/* La evaluación es la puerta de entrada a ambos grupos. */}
             <TreatmentCarousel id="esteticos" title={["Tratamientos", "estéticos"]} initialCat={cat}
-              items={items.filter(t => t.cat !== "dental")} />
-            <TreatmentCarousel id="dentales" title={["Tratamientos", "dentales"]} filters={false}
-              items={items.filter(t => t.cat === "dental" || t.cat === "evaluacion")} />
-            <p className="note">Precios referenciales en pesos chilenos. El valor final se confirma en la consulta según tu caso. El abono se descuenta del total.</p>
+              items={mainTreatments.length ? mainTreatments : items} />
+            {pabellonTreatments.length > 0 && (
+              <TreatmentCarousel id="pabellon" title={["Pabellón y", "procedimientos"]} filters={false}
+                items={pabellonTreatments} />
+            )}
+            <p className="note">Precios referenciales en pesos chilenos. El valor final se confirma en la evaluación según tu caso. El abono se descuenta del total.</p>
+          </div>
+        </section>
+
+        <section className="spaces" id="espacios" aria-labelledby="espacios-t">
+          <div className="wrap">
+            <div className="spaces-head">
+              <p className="tag">Infraestructura clínica boutique</p>
+              <h2 id="espacios-t">Nuestros <em>espacios</em></h2>
+              <p>Diseñamos cada rincón de Magnolia Derm para ofrecer precisión clínica, comodidad y privacidad en cada etapa de tu tratamiento.</p>
+            </div>
+            <div className="spaces-grid">
+              {SPACES.map(s => (
+                <article key={s.n} className="space-card">
+                  <span className="space-num">{s.n}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -98,7 +143,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <section className="team" id="equipo">
             <div className="wrap">
               <Carousel heading={<>Nuestro <em>equipo</em></>} label="Nuestro equipo"
-                toolbar={<p className="muted tc-intro">Conoce a quienes te atienden y reserva directamente con cada uno.</p>}>
+                toolbar={<p className="muted tc-intro">Conoce a nuestras especialistas y reserva directamente con cada una.</p>}>
                 {team.map((p, i) => (
                   <Link key={p.id} className="tc-card" href={`/equipo/${p.id}`} aria-label={`${p.name}, ${p.title}. Ver perfil y reservar`}>
                     <div className={`tc-photo${p.photo ? "" : " tc-empty"}`}>
@@ -106,7 +151,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
                         // eslint-disable-next-line @next/next/no-img-element
                         ? <img src={photoUrl(p.photo)} alt={p.name} loading={i < 2 ? "eager" : "lazy"} decoding="async" />
                         // eslint-disable-next-line @next/next/no-img-element
-                        : <img src="/brand/symbol-sage.png" alt="" className="tc-symbol" />}
+                        : <img src="/brand/symbol-accent.svg" alt="" className="tc-symbol" />}
                     </div>
                     <div className="tc-body">
                       <h3 className="tc-name">{p.name}</h3>
@@ -119,27 +164,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
             </div>
           </section>
         )}
-
-        <section className="insurance" id="seguros" aria-labelledby="seguros-t">
-          <div className="wrap">
-            <div className="ins-text">
-              <p className="tag">Seguros complementarios</p>
-              <h2 id="seguros-t">Usa tu seguro complementario</h2>
-              <p className="muted">Agendas, te atiendes y gestionamos tu reembolso con Gerty, de forma automática en la mayoría de los seguros. El monto depende de tu plan y tu aseguradora.</p>
-            </div>
-            <div className="ins-side">
-              <ul className="ins-list" aria-label="Aseguradoras">
-                {INSURERS.map(x => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <li key={x.img}><img src={`/img/seguros/${x.img}.png`} alt={x.name} title={x.name} style={{ height: x.h }} loading="lazy" /></li>
-                ))}
-              </ul>
-              <a className="btn btn-ghost btn-sm" href={wa ? clinicWhatsapp("Hola, quiero saber si puedo usar mi seguro complementario en ALBAR.")!.href : "/#contacto"} target={wa ? "_blank" : undefined} rel="noopener">
-                ¿No ves el tuyo? Consúltanos
-              </a>
-            </div>
-          </div>
-        </section>
 
         <section className="location" id="ubicacion">
           <div className="wrap">

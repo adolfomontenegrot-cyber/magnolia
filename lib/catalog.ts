@@ -1,11 +1,13 @@
 // Categorías y textos compartidos entre la web pública y el panel.
 export const CATS: Record<string, string> = {
   evaluacion: "Evaluación",
-  nariz: "Nariz",
+  cosmetologia: "Cosmetología y piel",
   labios: "Labios",
-  armonizacion: "Ácido hialurónico",
+  armonizacion: "Armonización facial",
   toxina: "Toxina botulínica",
-  dental: "Dental",
+  nariz: "Rinomodelación",
+  pabellon: "Pabellón",
+  dental: "Estética dental",
 };
 
 export const STATUS_LABEL: Record<string, string> = {

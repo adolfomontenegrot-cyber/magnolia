@@ -75,7 +75,7 @@ export function ProfessionalForm({ pro, treatments, selected, serviceEmail, hasP
           <b style={{ display: "block", marginBottom: 6 }}>Días y horario</b>
           <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 13, marginBottom: 8 }}>
             <input type="checkbox" name="shiftsFromCalendar" defaultChecked={pro.shiftsFromCalendar} style={{ marginTop: 3 }} />
-            <span>Sus turnos se manejan en el calendario <b>Turnos ALBAR</b> (eventos con su nombre; se arrastran para cambiar una semana). Este horario queda de respaldo, por si Google no responde.</span>
+            <span>Sus turnos se manejan en el calendario <b>Turnos Magnolia</b> (eventos con su nombre; se arrastran para cambiar una semana). Este horario queda de respaldo, por si Google no responde.</span>
           </label>
           {ORDER.map(d => {
             const h = pro.hours[String(d)];

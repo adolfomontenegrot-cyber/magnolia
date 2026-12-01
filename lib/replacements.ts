@@ -159,7 +159,7 @@ async function reassign(b: Booking, to: Professional, r: Replacement) {
     });
     await sendEmail({
       to: b.email, subject: `Cambio de profesional para tu hora del ${formatDateLong(b.date).toLowerCase()}`, ...m,
-      attachments: [{ filename: "reserva-albar.ics", content: bookingIcs(updated), contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
+      attachments: [{ filename: "reserva-magnolia-derm.ics", content: bookingIcs(updated), contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
       idempotencyKey: `cambio-${r.id}`,
     }).catch(e => console.error("Correo de cambio al paciente", b.id, (e as Error).message));
   }

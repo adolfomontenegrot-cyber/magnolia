@@ -86,7 +86,7 @@ export const DEFAULT_SETTINGS: Settings = {
   daysAhead: 30,
   leadMinutes: 120,
   closedDates: [],
-  chairs: 1,
+  chairs: 2,
   chairOpen: "08:00",
   chairClose: "22:00",
   rentalPrice: 0,
@@ -96,19 +96,18 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 const SEED: Omit<Treatment, "active" | "photo">[] = [
-  { id: "evaluacion", cat: "evaluacion", name: "Evaluación inicial", description: "Revisamos tu rostro o sonrisa, resolvemos dudas y armamos tu plan con presupuesto.", specs: ["30 min", "Se descuenta del tratamiento"], price: 25000, was: 0, fromPrice: false, badge: "Empieza aquí", duration: 30, sort: 0 },
-  { id: "rino", cat: "nariz", name: "Rinomodelación", description: "Corrige el dorso, eleva la punta y suaviza la giba sin cirugía.", specs: ["30 min", "1 ml", "12–18 meses"], price: 250000, was: 315000, fromPrice: false, badge: "Más pedido", duration: 45, sort: 1 },
-  { id: "lips-perfilado", cat: "labios", name: "Perfilado de labios", description: "Define el contorno y el arco de cupido con resultado natural.", specs: ["30 min", "1 ml", "9–12 meses"], price: 220000, was: 275000, fromPrice: false, badge: "Más pedido", duration: 45, sort: 2 },
-  { id: "lips-volumen", cat: "labios", name: "Aumento de labios", description: "Volumen y proyección a medida, con técnica por capas.", specs: ["40 min", "1–1,5 ml", "9–12 meses"], price: 240000, was: 300000, fromPrice: false, badge: "", duration: 60, sort: 3 },
-  { id: "lips-hidra", cat: "labios", name: "Hidratación de labios", description: "Ácido hialurónico de baja densidad para labios secos, sin cambiar su forma.", specs: ["20 min", "1 ml", "6 meses"], price: 160000, was: 200000, fromPrice: false, badge: "", duration: 30, sort: 4 },
-  { id: "ah-menton", cat: "armonizacion", name: "Proyección de mentón", description: "Mejora el perfil y el equilibrio entre nariz, labios y mentón.", specs: ["30 min", "1–2 ml", "12–18 meses"], price: 230000, was: 290000, fromPrice: false, badge: "", duration: 45, sort: 5 },
-  { id: "ah-ojeras", cat: "armonizacion", name: "Relleno de ojeras", description: "Atenúa el surco lagrimal y la sombra bajo los ojos.", specs: ["30 min", "1 ml", "12 meses"], price: 240000, was: 300000, fromPrice: false, badge: "", duration: 45, sort: 6 },
-  { id: "ah-surcos", cat: "armonizacion", name: "Surcos nasogenianos", description: "Suaviza los pliegues entre la nariz y la comisura de la boca.", specs: ["30 min", "1 ml", "9–12 meses"], price: 210000, was: 265000, fromPrice: false, badge: "", duration: 45, sort: 7 },
-  { id: "ah-mandibula", cat: "armonizacion", name: "Marcación mandibular", description: "Define el ángulo y el borde de la mandíbula.", specs: ["45 min", "2–4 ml", "12–18 meses"], price: 390000, was: 490000, fromPrice: false, badge: "", duration: 60, sort: 8 },
-  { id: "botox-3", cat: "toxina", name: "Toxina botulínica 3 zonas", description: "Frente, entrecejo y patas de gallo en una sesión.", specs: ["20 min", "Efecto en 7–14 días", "4–6 meses"], price: 180000, was: 225000, fromPrice: false, badge: "", duration: 30, sort: 9 },
-  { id: "blanqueamiento", cat: "dental", name: "Blanqueamiento dental", description: "Aclara varios tonos combinando sesión en clínica y cubetas.", specs: ["60 min", "2 sesiones"], price: 150000, was: 190000, fromPrice: false, badge: "", duration: 60, sort: 10 },
-  { id: "carillas", cat: "dental", name: "Carillas de resina", description: "Diseño de sonrisa para corregir forma, color y pequeñas separaciones.", specs: ["Por pieza", "Sin desgaste mayor"], price: 90000, was: 115000, fromPrice: true, badge: "", duration: 90, sort: 11 },
-  { id: "limpieza", cat: "dental", name: "Limpieza dental", description: "Destartraje y pulido para mantener encías y dientes sanos.", specs: ["45 min", "Cada 6 meses"], price: 35000, was: 45000, fromPrice: false, badge: "", duration: 45, sort: 12 },
+  { id: "evaluacion", cat: "evaluacion", name: "Evaluación estética facial", description: "Evaluamos tu tipo de piel y objetivos para diseñar un plan personalizado con presupuesto claro.", specs: ["30 min", "Se descuenta del tratamiento"], price: 25000, was: 0, fromPrice: false, badge: "Empieza aquí", duration: 30, sort: 0 },
+  { id: "limpieza-facial", cat: "cosmetologia", name: "Limpieza facial profunda", description: "Higienización, extracción suave, exfoliación e hidratación adaptada a las necesidades de tu piel.", specs: ["60 min", "Todo tipo de piel"], price: 45000, was: 55000, fromPrice: false, badge: "Más pedido", duration: 60, sort: 1 },
+  { id: "dermapen", cat: "cosmetologia", name: "Dermapen · Microneedling", description: "Estimulación de colágeno con activos específicos para textura, poros, luminosidad y marcas.", specs: ["60 min", "Activos personalizados"], price: 75000, was: 90000, fromPrice: false, badge: "", duration: 60, sort: 2 },
+  { id: "peeling-quimico", cat: "cosmetologia", name: "Peeling dermocosmético", description: "Renovación celular controlada para manchas, tono apagado y mejora de la calidad de piel.", specs: ["45 min", "Según fototipo"], price: 65000, was: 80000, fromPrice: false, badge: "", duration: 45, sort: 3 },
+  { id: "hidratacion-glow", cat: "cosmetologia", name: "Hidratación y luminosidad", description: "Protocolo intensivo de barrera cutánea e hidratación profunda para una piel fresca y radiante.", specs: ["50 min", "Sin tiempo de recuperación"], price: 55000, was: 70000, fromPrice: false, badge: "", duration: 50, sort: 4 },
+  { id: "lips-perfilado", cat: "labios", name: "Perfilado y volumen de labios", description: "Define el contorno y aporta volumen armónico con ácido hialurónico de alta gama.", specs: ["45 min", "1 ml", "9–12 meses"], price: 220000, was: 275000, fromPrice: false, badge: "Más pedido", duration: 45, sort: 5 },
+  { id: "lips-hidra", cat: "labios", name: "Hidratación de labios", description: "Ácido hialurónico de baja densidad para labios suaves e hidratados sin alterar su forma.", specs: ["30 min", "1 ml", "6 meses"], price: 160000, was: 200000, fromPrice: false, badge: "", duration: 30, sort: 6 },
+  { id: "rino", cat: "nariz", name: "Rinomodelación", description: "Armoniza el dorso y eleva la punta nasal sin cirugía mediante ácido hialurónico.", specs: ["45 min", "1 ml", "12–18 meses"], price: 250000, was: 315000, fromPrice: false, badge: "", duration: 45, sort: 7 },
+  { id: "ah-ojeras", cat: "armonizacion", name: "Relleno de ojeras", description: "Atenúa el surco lagrimal y devuelve frescura a la mirada con técnica segura.", specs: ["45 min", "1 ml", "12 meses"], price: 240000, was: 300000, fromPrice: false, badge: "", duration: 45, sort: 8 },
+  { id: "ah-menton", cat: "armonizacion", name: "Armonización facial con ácido hialurónico", description: "Proyección de mentón, pómulos o surcos diseñada a medida de tus proporciones.", specs: ["45 min", "1–2 ml", "12–18 meses"], price: 230000, was: 290000, fromPrice: true, badge: "", duration: 45, sort: 9 },
+  { id: "botox-3", cat: "toxina", name: "Toxina botulínica 3 zonas", description: "Suaviza líneas de expresión en frente, entrecejo y contorno de ojos con resultado natural.", specs: ["30 min", "Efecto en 7–14 días", "4–6 meses"], price: 180000, was: 225000, fromPrice: false, badge: "", duration: 30, sort: 10 },
+  { id: "pabellon-proc", cat: "pabellon", name: "Evaluación para procedimiento en pabellón", description: "Consulta clínica previa para procedimientos estéticos en nuestro pabellón equipado.", specs: ["45 min", "Pabellón propio"], price: 30000, was: 0, fromPrice: false, badge: "Pabellón", duration: 45, sort: 11 },
 ];
 
 export type Professional = {
@@ -130,17 +129,12 @@ export type Professional = {
   rnpi?: string;
 };
 
-const MAKA_HOURS: Record<string, DayHours> = {
-  "4": { open: "12:00", close: "18:30" },
-  "5": { open: "08:30", close: "14:00" },
-  "6": { open: "17:00", close: "20:30" },
-};
 const WEEK = (open: string, close: string, sat: string | null): Record<string, DayHours> => ({
   "0": null, "1": { open, close }, "2": { open, close }, "3": { open, close }, "4": { open, close }, "5": { open, close },
   "6": sat ? { open, close: sat } : null,
 });
 
-const dbFile = () => process.env.DATABASE_FILE || path.join(process.cwd(), "data", "albar.db");
+const dbFile = () => process.env.DATABASE_FILE || path.join(process.cwd(), "data", "magnolia.db");
 /** Carpeta de fotos subidas desde el panel (usa UPLOADS_DIR o el volumen junto a DATABASE_FILE). */
 export function uploadsDir() {
   const dir = process.env.UPLOADS_DIR || path.join(path.dirname(dbFile()), "uploads");
@@ -148,169 +142,75 @@ export function uploadsDir() {
   return dir;
 }
 
-async function seedAndMigrate() {
-  const count = Number((await pgOne("SELECT COUNT(*) AS n FROM treatments"))?.n ?? 0);
-  if (count === 0) {
-    for (const t of SEED) {
-      await pgRun(
-        `INSERT INTO treatments (id,name,cat,description,specs,price,was,from_price,badge,duration,active,sort)
-         VALUES (?,?,?,?,?,?,?,?,?,?,1,?) ON CONFLICT (id) DO NOTHING`,
-        [t.id, t.name, t.cat, t.description, JSON.stringify(t.specs), t.price, t.was, t.fromPrice ? 1 : 0, t.badge, t.duration, t.sort],
-      );
-    }
-  }
+const COSMETO_CATS = new Set(["evaluacion", "cosmetologia"]);
+const DENTIST_CATS = new Set(["evaluacion", "labios", "nariz", "armonizacion", "toxina", "pabellon", "dental"]);
 
-  const profCount = Number((await pgOne("SELECT COUNT(*) AS n FROM professionals"))?.n ?? 0);
-  if (profCount === 0) {
-    const pros: (Omit<Professional, "active" | "closedDates" | "photo" | "bio" | "fillsGaps" | "email" | "calendarId" | "protectedShift" | "shiftsFromCalendar"> & { treatments: (t: string) => boolean })[] = [
-      { id: "maka", name: "Dra. Makarena Berenguela", title: "Odontóloga · Armonización orofacial", sort: 1, hours: MAKA_HOURS, treatments: t => t !== "botox-3" },
-      { id: "yerko", name: "Dr. Yerko Herrera", title: "Odontólogo · Armonización orofacial", sort: 2, hours: WEEK("10:00", "19:00", "14:00"), treatments: t => t !== "botox-3" },
-      { id: "adolfo", name: "Dr. Adolfo Montenegro", title: "Odontólogo · Armonización orofacial", sort: 3, hours: { "3": { open: "10:00", close: "19:00" } }, treatments: t => t !== "carillas" },
-    ];
-    const treatments = (await pgAll<{ id: string }>("SELECT id FROM treatments")).map(r => r.id);
-    for (const p of pros) {
-      await pgRun(
-        "INSERT INTO professionals (id,name,title,hours,closed_dates,active,sort) VALUES (?,?,?,?,'[]',1,?) ON CONFLICT (id) DO NOTHING",
-        [p.id, p.name, p.title, JSON.stringify(p.hours), p.sort],
-      );
-      for (const t of treatments) {
-        if (p.treatments(t)) {
-          await pgRun("INSERT INTO treatment_professionals (treatment_id, professional_id) VALUES (?,?) ON CONFLICT DO NOTHING", [t, p.id]);
-        }
+async function insertMagnoliaSeed() {
+  for (const t of SEED) {
+    await pgRun(
+      `INSERT INTO treatments (id,name,cat,description,specs,price,was,from_price,badge,duration,active,sort,photo)
+       VALUES (?,?,?,?,?,?,?,?,?,?,1,?,'') ON CONFLICT (id) DO NOTHING`,
+      [t.id, t.name, t.cat, t.description, JSON.stringify(t.specs), t.price, t.was, t.fromPrice ? 1 : 0, t.badge, t.duration, t.sort],
+    );
+  }
+  const pros: { id: string; name: string; title: string; bio: string; sort: number; hours: Record<string, DayHours>; cats: Set<string> }[] = [
+    {
+      id: "constanza",
+      name: "Constanza Dura",
+      title: "Cosmetóloga · Estética facial y cuidado de la piel",
+      bio: "Directora de Magnolia Derm (@conidermopink). Protocolos personalizados de cosmetología clínica, cuidado de barrera cutánea y bienestar.",
+      sort: 1,
+      hours: WEEK("10:00", "19:00", "14:00"),
+      cats: COSMETO_CATS,
+    },
+    {
+      id: "odontologa",
+      name: "Odontóloga · Armonización orofacial",
+      title: "Cirujano Dentista · Armonización orofacial y pabellón",
+      bio: "Especialista en armonización orofacial, ácido hialurónico, toxina botulínica y procedimientos estéticos en pabellón. (Editable desde el panel).",
+      sort: 2,
+      hours: WEEK("10:00", "19:00", "14:00"),
+      cats: DENTIST_CATS,
+    },
+  ];
+  for (const p of pros) {
+    await pgRun(
+      "INSERT INTO professionals (id,name,title,bio,hours,closed_dates,active,sort,photo) VALUES (?,?,?,?,?,'[]',1,?,'') ON CONFLICT (id) DO NOTHING",
+      [p.id, p.name, p.title, p.bio, JSON.stringify(p.hours), p.sort],
+    );
+    for (const t of SEED) {
+      if (p.cats.has(t.cat)) {
+        await pgRun("INSERT INTO treatment_professionals (treatment_id, professional_id) VALUES (?,?) ON CONFLICT DO NOTHING", [t.id, p.id]);
       }
     }
-    await pgRun("UPDATE professionals SET fills_gaps = 1 WHERE id = 'yerko'");
-    await pgRun("UPDATE professionals SET protected_shift = 1 WHERE id IN ('maka','adolfo')");
-    await pgRun("UPDATE professionals SET shifts_from_calendar = 1 WHERE id IN ('maka','adolfo')");
   }
+}
 
-  await pgRun("UPDATE professionals SET photo = '/img/equipo/maka.jpg' WHERE id = 'maka' AND photo = ''");
-
+async function seedAndMigrate() {
   const once = async (id: string, fn: () => Promise<void>) => {
     if (await pgOne("SELECT 1 FROM data_migrations WHERE id = ?", [id])) return;
     await fn();
     await pgRun("INSERT INTO data_migrations (id, at) VALUES (?, ?) ON CONFLICT (id) DO NOTHING", [id, new Date().toISOString()]);
   };
 
-  await once("adolfo-hace-evaluacion", async () => {
-    await pgRun("INSERT INTO treatment_professionals (treatment_id, professional_id) VALUES ('evaluacion', 'adolfo') ON CONFLICT DO NOTHING");
-  });
-  await once("adolfo-titulo-odontologo", async () => {
-    await pgRun("UPDATE professionals SET title = 'Odontólogo · Toxina botulínica' WHERE id = 'adolfo' AND title = 'Toxina botulínica'");
-  });
-  await once("orofacial-y-adolfo-hace-todo", async () => {
-    await pgRun("UPDATE professionals SET title = REPLACE(title, 'Armonización facial', 'Armonización orofacial')");
-    await pgRun("UPDATE professionals SET title = 'Odontólogo · Armonización orofacial' WHERE id = 'adolfo' AND title = 'Odontólogo · Toxina botulínica'");
-    for (const r of await pgAll<{ id: string }>("SELECT id FROM treatments WHERE id <> 'carillas'")) {
-      await pgRun("INSERT INTO treatment_professionals (treatment_id, professional_id) VALUES (?, 'adolfo') ON CONFLICT DO NOTHING", [r.id]);
+  // Si el primer deploy creó los datos de ejemplo anteriores (ALBAR) y aún no hay reservas ni pacientes, se reemplaza limpiamente por Magnolia Derm.
+  await once("magnolia-clean-init-v1", async () => {
+    const bookings = Number((await pgOne("SELECT COUNT(*) AS n FROM bookings"))?.n ?? 0);
+    const patients = Number((await pgOne("SELECT COUNT(*) AS n FROM patients"))?.n ?? 0);
+    const hasLegacy = await pgOne("SELECT 1 FROM professionals WHERE id IN ('maka','yerko') LIMIT 1");
+    if (bookings === 0 && patients === 0 && hasLegacy) {
+      await pgRun("DELETE FROM treatment_professionals");
+      await pgRun("DELETE FROM treatments");
+      await pgRun("DELETE FROM professionals");
+      await pgRun("DELETE FROM settings WHERE key = 'chairs'");
     }
   });
-  await once("nombre-adolfo-completo", async () => {
-    await pgRun("UPDATE professionals SET name = 'Adolfo Montenegro' WHERE id = 'adolfo' AND name = 'Adolfo'");
-  });
-  await once("tratamientos-dentales-rehabilitacion", async () => {
-    const rows: [string, string, string, string[], number, number, boolean, string, number][] = [
-      ["endodoncia", "Endodoncia", "Tratamiento de conducto para salvar una pieza con caries profunda o dolor. Anteriores $140.000, premolares $180.000 y molares $200.000.", ["Según la pieza", "1 a 2 sesiones"], 140000, 0, true, "", 90],
-      ["periodontal", "Tratamiento periodontal", "Limpieza profunda bajo las encías para tratar la periodontitis y frenar la pérdida de hueso. Entre $60.000 y $300.000 según la severidad.", ["Según severidad", "Por sesiones"], 60000, 0, true, "", 60],
-      ["implantes", "Implantes", "Reemplaza una pieza perdida con una raíz de titanio y una corona fija, planificado con odontología digital. Requiere evaluación previa: si necesitas regeneración ósea, el valor cambia.", ["Evaluación previa", "Odontología digital"], 657980, 0, true, "", 60],
-      ["coronas", "Coronas", "Cubre y protege una pieza debilitada o con tratamiento de conducto. Diseñada y fabricada con odontología digital.", ["Por pieza", "Odontología digital"], 322980, 0, false, "", 60],
-      ["incrustaciones", "Incrustaciones", "Restauración a medida para piezas con daño grande, más resistente que una tapadura. Hecha con odontología digital.", ["Por pieza", "Odontología digital"], 220000, 0, false, "", 60],
-      ["pack-endo-incrustacion", "Pack Endodoncia + Incrustación", "Tratamiento de conducto y la incrustación que protege la pieza, con 10% de descuento. Anteriores $324.000, premolares $360.000 y molares $378.000.", ["Según la pieza", "Odontología digital"], 324000, 360000, true, "Pack −10%", 90],
-      ["pack-endo-corona", "Pack Endodoncia + Corona", "Tratamiento de conducto y la corona que protege la pieza, con 10% de descuento. Anteriores $416.980, premolares $452.980 y molares $470.980.", ["Según la pieza", "Odontología digital"], 416980, 462980, true, "Pack −10%", 90],
-    ];
-    const base = Number((await pgOne("SELECT COALESCE(MAX(sort), 0) AS m FROM treatments"))?.m ?? 0);
-    for (let i = 0; i < rows.length; i++) {
-      const [id, name, desc, specs, price, was, from, badge, dur] = rows[i];
-      await pgRun(
-        `INSERT INTO treatments (id,name,cat,description,specs,price,was,from_price,badge,duration,active,sort)
-         VALUES (?,?,'dental',?,?,?,?,?,?,?,1,?) ON CONFLICT (id) DO NOTHING`,
-        [id, name, desc, JSON.stringify(specs), price, was, from ? 1 : 0, badge, dur, base + 1 + i],
-      );
-    }
-    const pros = (await pgAll<{ id: string }>("SELECT id FROM professionals WHERE id IN ('adolfo','yerko') OR lower(name) LIKE '%fran%'")).map(r => r.id);
-    for (const [id] of rows) for (const pro of pros) {
-      await pgRun("INSERT INTO treatment_professionals (treatment_id, professional_id) VALUES (?, ?) ON CONFLICT DO NOTHING", [id, pro]);
-    }
-  });
-  await once("protesis-removibles", async () => {
-    const rows: [string, string, string][] = [
-      ["protesis-cosmetica", "Prótesis cosméticas", "Prótesis removible con terminación estética, para reponer piezas perdidas con un resultado natural."],
-      ["protesis-acrilica", "Prótesis acrílicas", "Prótesis removible de acrílico: una alternativa accesible para reponer una o varias piezas."],
-      ["protesis-metalica", "Prótesis de base metálica", "Prótesis removible con estructura metálica: más delgada, firme y cómoda que una de acrílico."],
-    ];
-    const base = Number((await pgOne("SELECT COALESCE(MAX(sort), 0) AS m FROM treatments"))?.m ?? 0);
-    for (let i = 0; i < rows.length; i++) {
-      const [id, name, desc] = rows[i];
-      await pgRun(
-        `INSERT INTO treatments (id,name,cat,description,specs,price,was,from_price,badge,duration,active,sort)
-         VALUES (?,?,'dental',?,?,99980,0,1,'',60,1,?) ON CONFLICT (id) DO NOTHING`,
-        [id, name, desc, JSON.stringify(["Evaluación previa", "Varias sesiones"]), base + 1 + i],
-      );
-    }
-    const pros = (await pgAll<{ id: string }>("SELECT id FROM professionals WHERE id IN ('adolfo','yerko') OR lower(name) LIKE '%fran%'")).map(r => r.id);
-    for (const [id] of rows) for (const pro of pros) {
-      await pgRun("INSERT INTO treatment_professionals (treatment_id, professional_id) VALUES (?, ?) ON CONFLICT DO NOTHING", [id, pro]);
-    }
-  });
-  await once("fotos-albar-nov-2026", async () => {
-    await pgRun("UPDATE treatments SET photo = ? WHERE id = ? AND photo IN ('', ?)", ["/img/albar/toxina.jpg", "botox-3", "/img/maka/toxina.jpg"]);
-    await pgRun("UPDATE treatments SET photo = ? WHERE id = ? AND photo IN ('', ?)", ["/img/albar/hialuronico.jpg", "lips-volumen", "/img/maka/hialuronico.jpg"]);
-    await pgRun("UPDATE treatments SET photo = ? WHERE id = ? AND photo IN ('', ?)", ["/img/albar/labios.jpg", "lips-perfilado", ""]);
-    await pgRun("UPDATE treatments SET photo = ? WHERE id = ? AND photo IN ('', ?)", ["/img/albar/ecografia.jpg", "ah-ojeras", ""]);
-    await pgRun("UPDATE professionals SET photo = '/img/albar/maka-retrato.jpg' WHERE id = 'maka' AND photo IN ('', '/img/equipo/maka.jpg')");
-  });
-  await once("seed-coupon-adolfo100", async () => {
-    await pgRun(
-      `INSERT INTO coupons (code, percent, active, max_uses, uses, note, created_at)
-       VALUES ('ADOLFO100', 100, 1, 0, 0, 'Código de prueba interna (100%)', ?) ON CONFLICT (code) DO NOTHING`,
-      [new Date().toISOString()],
-    );
-  });
-  await once("fotos-tratamientos-iniciales", async () => {
-    await pgRun("UPDATE treatments SET photo = ? WHERE id = ? AND photo = ''", ["/img/maka/consulta-2.jpg", "evaluacion"]);
-    await pgRun("UPDATE treatments SET photo = ? WHERE id = ? AND photo = ''", ["/img/maka/toxina.jpg", "botox-3"]);
-    await pgRun("UPDATE treatments SET photo = ? WHERE id = ? AND photo = ''", ["/img/maka/hialuronico.jpg", "lips-volumen"]);
-  });
-  await once("titulo-dr-yerko-adolfo", async () => {
-    await pgRun("UPDATE professionals SET name = 'Dr. Yerko Herrera' WHERE id = 'yerko' AND name = 'Yerko'");
-    await pgRun("UPDATE professionals SET name = 'Dr. Adolfo Montenegro' WHERE id = 'adolfo' AND name = 'Adolfo Montenegro'");
-  });
-  await pgRun("UPDATE professionals SET hours = ? WHERE id = 'adolfo' AND hours = ?", [JSON.stringify({ "3": { open: "10:00", close: "19:00" } }), JSON.stringify(WEEK("10:00", "19:00", "14:00"))]);
-  await once("adolfo-miercoles-10-21", async () => {
-    await pgRun("UPDATE professionals SET hours = ? WHERE id = 'adolfo' AND hours = ?", [JSON.stringify({ "3": { open: "10:00", close: "21:00" } }), JSON.stringify({ "3": { open: "10:00", close: "19:00" } })]);
-  });
-  await pgRun("UPDATE professionals SET hours = ? WHERE id = 'maka' AND hours = ?", [JSON.stringify(MAKA_HOURS), JSON.stringify({ "4": { open: "12:00", close: "18:30" } })]);
-  await once("francisca-donoso-cubre-horas", async () => {
-    const found = await pgOne<{ id: string; name: string; hours: string }>("SELECT id, name, hours FROM professionals WHERE lower(name) LIKE '%fran%' ORDER BY sort LIMIT 1");
-    const defaultHours = JSON.stringify(WEEK("10:00", "19:00", "14:00"));
-    let id: string;
-    if (found) {
-      id = found.id;
-      if (!found.name.toLowerCase().includes("donoso")) await pgRun("UPDATE professionals SET name = 'Dra. Francisca Donoso' WHERE id = ?", [id]);
-      if (!found.hours || found.hours === "{}") await pgRun("UPDATE professionals SET hours = ? WHERE id = ?", [defaultHours, id]);
-    } else {
-      id = "fran";
-      const sort = Number((await pgOne("SELECT COALESCE(MAX(sort), 0) AS m FROM professionals"))?.m ?? 0) + 1;
-      await pgRun("INSERT INTO professionals (id,name,title,hours,closed_dates,active,sort) VALUES (?, 'Dra. Francisca Donoso', 'Odontóloga', ?, '[]', 1, ?) ON CONFLICT (id) DO NOTHING", [id, defaultHours, sort]);
-    }
-    await pgRun("UPDATE professionals SET fills_gaps = 1, protected_shift = 0, shifts_from_calendar = 0 WHERE id = ?", [id]);
-    const has = await pgOne("SELECT 1 FROM treatment_professionals WHERE professional_id = ? LIMIT 1", [id]);
-    if (!has) {
-      await pgRun("INSERT INTO treatment_professionals (treatment_id, professional_id) SELECT treatment_id, ? FROM treatment_professionals WHERE professional_id = 'yerko' ON CONFLICT DO NOTHING", [id]);
-    }
-  });
-  await once("evaluacion-25000", async () => {
-    await pgRun("UPDATE treatments SET price = 25000 WHERE id = 'evaluacion'");
-  });
-  await once("descuento-online-20", async () => {
-    await pgRun("UPDATE treatments SET price = 25000, was = 0 WHERE id = 'evaluacion'");
-    await pgRun("UPDATE treatments SET price = 180000 WHERE id = 'botox-3' AND price < 180000");
-    const rows = await pgAll<{ id: string; price: number; was: number }>("SELECT id, price, was FROM treatments WHERE id <> 'evaluacion' AND price > 0");
-    for (const r of rows) {
-      const listPrice = Math.ceil((Number(r.price) * 1.25) / 5000) * 5000;
-      if (Number(r.was) < listPrice) await pgRun("UPDATE treatments SET was = ? WHERE id = ?", [listPrice, r.id]);
-    }
-  });
+
+  const count = Number((await pgOne("SELECT COUNT(*) AS n FROM treatments"))?.n ?? 0);
+  const profCount = Number((await pgOne("SELECT COUNT(*) AS n FROM professionals"))?.n ?? 0);
+  if (count === 0 && profCount === 0) {
+    await insertMagnoliaSeed();
+  }
 }
 
 export async function ensureDb(): Promise<void> {

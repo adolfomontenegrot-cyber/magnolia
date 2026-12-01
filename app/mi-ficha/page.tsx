@@ -13,7 +13,7 @@ import { clp, todayCL } from "@/lib/time";
 import { logoutPatientAction } from "./actions";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Mi ficha · ALBAR Clínica Dental y Estética", robots: { index: false, follow: false } };
+export const metadata = { title: "Mi ficha · Magnolia Derm", robots: { index: false, follow: false } };
 
 const fmt = (iso: string) => iso ? new Date(iso + (iso.length === 10 ? "T12:00:00Z" : "")).toLocaleDateString("es-CL", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: iso.length === 10 ? "UTC" : "America/Santiago" }) : "";
 const fmtTime = (iso: string) => new Date(iso).toLocaleString("es-CL", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "America/Santiago" });
@@ -126,7 +126,7 @@ export default async function MiFichaPage({ searchParams }: { searchParams: Prom
                     <div key={b.id}>
                       <span>
                         <b>{fmt(b.date)} · {b.start}</b> — {b.treatmentName}
-                        <span className="sub" style={{ display: "block" }}>{b.professionalName || "ALBAR"}</span>
+                        <span className="sub" style={{ display: "block" }}>{b.professionalName || "Magnolia Derm"}</span>
                       </span>
                       <span className={`pill ${b.status}`}>{STATUS_LABEL[b.status]}</span>
                     </div>

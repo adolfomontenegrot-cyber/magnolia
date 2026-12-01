@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { ensureDb, getProfessional } from "./db";
 import { pgOne, pgRun } from "./pg";
 
-const COOKIE = "albar_panel";
+const COOKIE = "magnolia_panel";
 const MAX_AGE = 60 * 60 * 12; // 12 horas
 
 function secret() {
@@ -108,8 +108,8 @@ export async function requireAdmin(): Promise<StaffUser & { kind: "admin" }> {
   return u as StaffUser & { kind: "admin" };
 }
 
-/** Bloquear o desbloquear "Todo el sillón": recepción y los profesionales de esta lista (Adolfo y Maka). */
-const CHAIR_MANAGERS = ["adolfo", "maka"];
+/** Bloquear o desbloquear los box completos: recepción y los profesionales autorizados. */
+const CHAIR_MANAGERS = ["constanza", "adolfo"];
 export function canManageChair(user: StaffUser): boolean {
   return user.kind === "admin" || CHAIR_MANAGERS.includes(user.id);
 }

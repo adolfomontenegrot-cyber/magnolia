@@ -98,8 +98,7 @@ function addMonthsStr(iso: string, delta: number) {
 }
 
 const SOURCE_LABEL: Record<string, string> = {
-  "web-maka": "Web Dra. Berenguela",
-  web: "Web",
+  web: "Web Magnolia Derm",
   arriendo: "Arriendo",
   rapida: "Agendamiento rápido",
   panel: "Panel",
@@ -453,7 +452,7 @@ function BookingDetailModal({ booking, onClose }: { booking: CalBooking; onClose
   };
 
   const waDirect = booking.phone
-    ? waHref(booking.phone, `Hola ${booking.name.split(" ")[0]}, te escribimos de ALBAR por tu hora de ${booking.treatmentName} el ${booking.date.split("-").reverse().join("-")} a las ${booking.start}.`)
+    ? waHref(booking.phone, `Hola ${booking.name.split(" ")[0]}, te escribimos de Magnolia Derm por tu hora de ${booking.treatmentName} el ${booking.date.split("-").reverse().join("-")} a las ${booking.start}.`)
     : "";
 
   return (
@@ -674,7 +673,7 @@ export default function AgendaCalendar({
           const waUrl = cur.mode === "move" && cur.booking.phone
             ? waHref(
                 cur.booking.phone,
-                `Hola ${cur.booking.name.split(" ")[0]}, te escribimos de ALBAR. Tuvimos que mover tu hora de ${cur.booking.treatmentName} al ${prettyDate} a las ${newStart}. ¿Te acomoda ese horario?`,
+                `Hola ${cur.booking.name.split(" ")[0]}, te escribimos de Magnolia Derm. Tuvimos que mover tu hora de ${cur.booking.treatmentName} al ${prettyDate} a las ${newStart}. ¿Te acomoda ese horario?`,
               )
             : "";
           showToast(
@@ -823,7 +822,7 @@ export default function AgendaCalendar({
               <span className="ag-month-lbl">{monthLabel}</span>
             ) : (
               <div className="ag-legend" aria-label="Leyenda de estados">
-                <span><i style={{ background: "#375a3b" }} />Confirmada</span>
+                <span><i style={{ background: "#8E5D58" }} />Confirmada</span>
                 <span><i style={{ background: "#1d5d8c" }} />En espera</span>
                 <span><i style={{ background: "#6b3fa0" }} />Atendiéndose</span>
                 <span><i style={{ background: "#6b7f6e" }} />Atendida</span>

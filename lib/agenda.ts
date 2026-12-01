@@ -192,7 +192,7 @@ export async function pushChairBlock(b: TimeBlock) {
   try {
     const id = await insertEvent(chair, {
       title: `Sillón ocupado${b.note ? ` · ${b.note}` : ""}`,
-      description: `Bloqueado desde el panel de ALBAR por ${b.createdBy}. Si borras este evento, el sillón se libera también en la web.`,
+      description: `Bloqueado desde el panel de Magnolia Derm por ${b.createdBy}. Si borras este evento, el horario se libera también en la web.`,
       start: chileToDate(b.date, b.start), end: chileToDate(b.date, b.end === "23:59" ? "23:59" : b.end), bookingId: `block:${b.id}`, colorId: "8",
     });
     await setBlockEvent(b.id, id);

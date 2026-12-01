@@ -8,7 +8,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   return new Response(bookingIcs(b), {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="reserva-albar.ics"',
+      "Content-Disposition": 'attachment; filename="reserva-magnolia-derm.ics"',
       "Cache-Control": "no-store",
     },
   });

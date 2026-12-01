@@ -322,7 +322,7 @@ export function QuoteBuilder({ patients, treatments, defaultPatientId, today, cl
       <section className="panel-box quote-doc" aria-label="Vista previa">
         {clinicLogo}
         <h2 style={{ margin: "10px 0 2px" }}>Presupuesto</h2>
-        <p className="muted" style={{ margin: "0 0 12px", borderBottom: "1px solid var(--line)", paddingBottom: 8 }}>Plan de tratamiento personalizado · ALBAR</p>
+        <p className="muted" style={{ margin: "0 0 12px", borderBottom: "1px solid var(--line)", paddingBottom: 8 }}>Plan de tratamiento personalizado · Magnolia Derm</p>
         <p style={{ display: "flex", justifyContent: "space-between", margin: "0 0 10px" }}><span>Paciente: <b>{patient?.name || "—"}</b></span><span className="muted">{new Date(date + "T12:00:00Z").toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</span></p>
         <QuoteTable items={items} total={total} />
         {note && <p style={{ whiteSpace: "pre-wrap" }}>{note}</p>}

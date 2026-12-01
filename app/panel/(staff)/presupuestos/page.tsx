@@ -49,9 +49,9 @@ export default async function PresupuestosPage({ searchParams }: { searchParams:
           treatments={allTreatments.map(t => ({ id: t.id, name: t.name, price: t.price }))}
           clinicLogo={<>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="on-light" src="/brand/wordmark-dark.png" alt="ALBAR" width={110} height={41} />
+            <img className="on-light" src="/brand/wordmark-dark.svg" alt="Magnolia Derm" width={135} height={41} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="on-dark" src="/brand/wordmark-white.png" alt="ALBAR" width={110} height={41} />
+            <img className="on-dark" src="/brand/wordmark-white.svg" alt="Magnolia Derm" width={135} height={41} />
           </>} />
       ) : (
         <div className="tbl-wrap">

@@ -45,7 +45,7 @@ export function FaceZones({ name, selected, onToggle, readOnly }: { name?: strin
       {!readOnly && name && selected.map(id => <input key={id} type="hidden" name={name} value={id} />)}
       <svg viewBox="0 0 820 420" className="face-map" role="group" aria-label="Zonas del rostro a tratar">
         <rect x="0" y="0" width="820" height="420" rx="14" fill="#FFFFFF" />
-        <image href="/img/albar/rostro-zonas.jpg" x={IMG_BOX.x} y={IMG_BOX.y} width={IMG_BOX.w} height={IMG_BOX.h} preserveAspectRatio="xMidYMid meet" />
+        <image href="/img/clinical/rostro-zonas.jpg" x={IMG_BOX.x} y={IMG_BOX.y} width={IMG_BOX.w} height={IMG_BOX.h} preserveAspectRatio="xMidYMid meet" />
         <text x="24" y="42" className="fm-title">SEÑALE AQUÍ LAS</text>
         <text x="24" y="64" className="fm-title">ZONAS A TRATAR</text>
         {ZONES.map(z => {
@@ -349,7 +349,7 @@ export function ConsentForm({
         <h2 style={{ margin: 0 }}>Autorización de registro fotográfico</h2>
         <p style={{ margin: 0, fontSize: 14 }}>Autorizo que me tomen fotos y videos del tratamiento:</p>
         <label style={{ display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" name="photoClinical" defaultChecked /> Para mi ficha clínica y seguimiento (solo las ve el equipo tratante)</label>
-        <label style={{ display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" name="photoMarketing" /> Para publicarlas en redes sociales y en la web de ALBAR</label>
+        <label style={{ display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" name="photoMarketing" /> Para publicarlas en redes sociales y en la web de Magnolia Derm</label>
       </section>
       <section className="panel-box" style={{ display: "grid", gap: 12 }}>
         <div className="form-grid">

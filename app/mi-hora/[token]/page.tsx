@@ -7,7 +7,7 @@ import { patientByQuickToken, quickOptions } from "@/lib/records";
 import { addDays, clp, todayCL } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Tu próxima sesión · ALBAR", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Tu próxima sesión · Magnolia Derm", robots: { index: false, follow: false } };
 
 export default async function MiHoraToken({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;

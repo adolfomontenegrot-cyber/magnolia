@@ -464,7 +464,7 @@ export async function syncNow() {
 export async function addBlockAction(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
   const user = await requireStaff();
   const whole = fd.get("chair") === "on" || fd.get("professional") === CHAIR_BLOCK;
-  if (whole && !canManageChair(user)) return { error: "Solo recepción, el Dr. Adolfo y la Dra. Maka pueden bloquear todo el sillón." };
+  if (whole && !canManageChair(user)) return { error: "Solo recepción o la dirección del centro pueden bloquear todos los box." };
   const proId = whole ? CHAIR_BLOCK : user.kind === "pro" ? user.id : String(fd.get("professional") || "");
   if (!whole && !(await getProfessional(proId))) return { error: "Elige el profesional." };
   const date = String(fd.get("date") || ""), start = String(fd.get("start") || ""), end = String(fd.get("end") || "");

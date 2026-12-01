@@ -5,7 +5,7 @@ import { formatDateLong } from "@/lib/time";
 import { respondShiftRequestAction } from "../actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Solicitud de permiso · ALBAR", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Solicitud de permiso · Magnolia Derm", robots: { index: false, follow: false } };
 
 export default async function PermisoPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;

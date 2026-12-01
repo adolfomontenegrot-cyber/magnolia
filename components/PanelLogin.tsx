@@ -17,11 +17,11 @@ export default function LoginForm({
     <main className="wrap">
       <div className="login panel-box">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="on-light" src="/brand/wordmark-dark.png" alt="ALBAR" width={140} height={52} />
+        <img className="on-light" src="/brand/wordmark-dark.svg" alt="Magnolia Derm" width={170} height={52} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="on-dark" src="/brand/wordmark-white.png" alt="ALBAR" width={140} height={52} />
+        <img className="on-dark" src="/brand/wordmark-white.svg" alt="Magnolia Derm" width={170} height={52} />
         <h1 style={{ fontSize: 32, margin: "18px 0 6px" }}>Panel interno</h1>
-        <p className="muted" style={{ marginTop: 0 }}>Acceso para el equipo de la clínica.</p>
+        <p className="muted" style={{ marginTop: 0 }}>Acceso para el equipo de Magnolia Derm.</p>
         {googleReady && (
           <>
             <a

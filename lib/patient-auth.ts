@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { ensureDb } from "./db";
 import { pgOne, pgRun } from "./pg";
 
-const COOKIE = "albar_patient";
+const COOKIE = "magnolia_patient";
 const SESSION_AGE = 60 * 60 * 2; // 2 horas
 const OTP_MS = 10 * 60 * 1000;   // 10 minutos
 const MAX_ATTEMPTS = 5;

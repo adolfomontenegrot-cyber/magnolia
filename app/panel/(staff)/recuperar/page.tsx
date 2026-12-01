@@ -43,8 +43,8 @@ export default async function RecuperarPage({ searchParams }: { searchParams: Pr
           {missed.map(b => {
             const first = b.name.split(" ")[0] || b.name;
             const msg = b.status === "no_asiste"
-              ? `Hola ${first}, te escribimos de ALBAR. Notamos que no pudiste venir a tu hora de ${b.treatmentName} el ${fmt(b.date)}. ¿Te ayudamos a reagendarla?`
-              : `Hola ${first}, te escribimos de ALBAR por tu hora de ${b.treatmentName} del ${fmt(b.date)} que quedó cancelada. ¿Quieres que te busquemos un nuevo horario?`;
+              ? `Hola ${first}, te escribimos de Magnolia Derm. Notamos que no pudiste venir a tu hora de ${b.treatmentName} el ${fmt(b.date)}. ¿Te ayudamos a reagendarla?`
+              : `Hola ${first}, te escribimos de Magnolia Derm por tu hora de ${b.treatmentName} del ${fmt(b.date)} que quedó cancelada. ¿Quieres que te busquemos un nuevo horario?`;
             const link = b.phone ? wa(b.phone, msg) : "";
             return (
               <div key={b.id}>
@@ -75,7 +75,7 @@ export default async function RecuperarPage({ searchParams }: { searchParams: Pr
         <div className="rows">
           {controls.map(c => {
             const late = c.date < today;
-            const link = wa(c.phone, `Hola ${c.patientName.split(" ")[0]}, te escribimos de ALBAR: ${late ? "quedó pendiente tu control" : `tu control es el ${fmt(c.date)}`}. ¿Te agendamos una hora?`);
+            const link = wa(c.phone, `Hola ${c.patientName.split(" ")[0]}, te escribimos de Magnolia Derm: ${late ? "quedó pendiente tu control" : `tu control es el ${fmt(c.date)}`}. ¿Te agendamos una hora?`);
             return (
               <div key={c.formId}>
                 <span><Link href={`/panel/pacientes/${c.patientId}`}><b>{c.patientName}</b></Link>
@@ -99,7 +99,7 @@ export default async function RecuperarPage({ searchParams }: { searchParams: Pr
         {lapsed.length === 0 && <p className="muted" style={{ margin: 0 }}>Nadie en esta lista.</p>}
         <div className="rows">
           {lapsed.map(x => {
-            const link = wa(x.phone, `Hola ${x.patientName.split(" ")[0]}, ¿cómo estás? Te escribimos de ALBAR. Ya pasó un tiempo desde tu ${x.lastTreatment.toLowerCase()}; si quieres, te agendamos una evaluación de control.`);
+            const link = wa(x.phone, `Hola ${x.patientName.split(" ")[0]}, ¿cómo estás? Te escribimos de Magnolia Derm. Ya pasó un tiempo desde tu ${x.lastTreatment.toLowerCase()}; si quieres, te agendamos una evaluación de control.`);
             return (
               <div key={x.patientId}>
                 <span><Link href={`/panel/pacientes/${x.patientId}`}><b>{x.patientName}</b></Link>

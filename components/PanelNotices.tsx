@@ -7,7 +7,7 @@ export function BroadcastForm() {
   const [state, action, pending] = useActionState(sendBroadcast, {});
   return (
     <form onSubmit={keepOnError(action)} style={{ display: "grid", gap: 12 }} key={state?.ok}>
-      <div className="field"><label htmlFor="bc-title">Título</label><input className="input" id="bc-title" name="title" maxLength={60} required placeholder="Ej: Diciembre en ALBAR" /></div>
+      <div className="field"><label htmlFor="bc-title">Título</label><input className="input" id="bc-title" name="title" maxLength={60} required placeholder="Ej: Novedades en Magnolia Derm" /></div>
       <div className="field"><label htmlFor="bc-body">Mensaje</label><textarea className="input" id="bc-body" name="body" rows={3} maxLength={180} required placeholder="Ej: 15% en perfilado de labios hasta el 20 de diciembre. Reserva tu hora en la app." /></div>
       <div className="field"><label htmlFor="bc-url">Al tocar el aviso, abrir</label>
         <select className="select" id="bc-url" name="url" defaultValue="/">

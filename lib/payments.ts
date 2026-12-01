@@ -58,14 +58,14 @@ async function flowGet(pathname: string, params: Record<string, string>) {
 
 async function flowCheckoutUrl(b: Booking): Promise<string> {
   const apiKey = (process.env.FLOW_API_KEY || "").trim();
-  const fallbackEmail = (process.env.NEXT_PUBLIC_EMAIL || process.env.EMAIL_REPLY_TO || "contacto@albar.cl").trim();
+  const fallbackEmail = (process.env.NEXT_PUBLIC_EMAIL || process.env.EMAIL_REPLY_TO || "contacto@magnoliaderm.cl").trim();
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) ? b.email : fallbackEmail;
   const secondsLeft = b.expiresAt ? Math.max(300, Math.round((new Date(b.expiresAt).getTime() - Date.now()) / 1000)) : 900;
   const full = b.deposit >= b.price;
   const params: Record<string, string> = {
     apiKey,
     commerceOrder: b.id,
-    subject: b.kind === "arriendo" ? `Arriendo sillón ALBAR (${b.duration / 60} h)` : full ? `ALBAR: ${b.treatmentName}` : `Abono ALBAR: ${b.treatmentName}`,
+    subject: b.kind === "arriendo" ? `Arriendo box Magnolia Derm (${b.duration / 60} h)` : full ? `Magnolia Derm: ${b.treatmentName}` : `Abono Magnolia Derm: ${b.treatmentName}`,
     currency: "CLP",
     amount: String(Math.round(b.deposit)),
     email,
@@ -117,7 +117,7 @@ export async function checkoutUrl(b: Booking, gateway?: PaymentGateway): Promise
     body: JSON.stringify({
       items: [{
         id: b.treatmentId, quantity: 1, unit_price: b.deposit, currency_id: "CLP",
-        title: b.kind === "arriendo" ? `Arriendo de sillón ALBAR (${b.duration / 60} h)` : `Abono reserva: ${b.treatmentName}`,
+        title: b.kind === "arriendo" ? `Arriendo de box Magnolia Derm (${b.duration / 60} h)` : `Abono reserva: ${b.treatmentName}`,
       }],
       payer: { name: b.name, email: b.email || undefined },
       external_reference: b.id,
@@ -126,7 +126,7 @@ export async function checkoutUrl(b: Booking, gateway?: PaymentGateway): Promise
       notification_url: baseUrl().startsWith("https://") ? `${baseUrl()}/api/mp/webhook` : undefined,
       expires: true,
       expiration_date_to: b.expiresAt,
-      statement_descriptor: "ALBAR",
+      statement_descriptor: "MAGNOLIADERM",
     }),
   });
   return pref.init_point as string;

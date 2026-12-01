@@ -153,12 +153,12 @@ export async function saveConsentAction(patientId: string, _: unknown, fd: FormD
         `Fecha y hora (Chile): ${signedAtCl}`,
         `Hash de integridad SHA-256: ${contentSha256}`,
       ],
-      footnote: "Documento emitido por ALBAR Clínica Odontológica conforme a la Ley 19.799 y Ley 20.584.",
+      footnote: "Documento emitido por Magnolia Derm conforme a la Ley 19.799 y Ley 20.584.",
     });
     try {
       const sent = await sendEmail({
         to: p.email,
-        subject: `Copia de tu consentimiento firmado (${documentCode}) · ALBAR`,
+        subject: `Copia de tu consentimiento firmado (${documentCode}) · Magnolia Derm`,
         ...copyMail,
         attachments: [{ filename: `${documentCode}.pdf`, content: pdfBytes, contentType: "application/pdf" }],
         idempotencyKey: `consent-copy-${id}`,
@@ -228,7 +228,7 @@ export async function createRemoteAction(
   await logClinicalAccess(user, patientId, `enviar ${kind} a distancia${r.documentCode ? ` (${r.documentCode})` : ""}`);
   const url = `${baseUrl()}/firmar/${r.token}`;
   const msg = kind === "anamnesis"
-    ? `Hola ${p.firstName}, antes de tu atención en ALBAR, ¿puedes llenar tu ficha de salud? Toma 3 minutos: ${url}`
+    ? `Hola ${p.firstName}, antes de tu atención en Magnolia Derm, ¿puedes llenar tu ficha de salud? Toma 3 minutos: ${url}`
     : `Hola ${p.firstName}, te envío el consentimiento informado (${r.documentCode}) para ${procedure}. Léelo con calma y fírmalo aquí: ${url}`;
   let d = p.phone.replace(/\D/g, "");
   if (d.length === 9 && d.startsWith("9")) d = `56${d}`;
@@ -245,7 +245,7 @@ export async function createRemoteAction(
       const m = simpleEmail({
         greeting: `Hola ${p.firstName}:`,
         paragraphs: kind === "anamnesis"
-          ? [`${user.name} te pide llenar tu ficha de salud antes de tu atención en ALBAR.`]
+          ? [`${user.name} te pide llenar tu ficha de salud antes de tu atención en Magnolia Derm.`]
           : [
               `${user.name} te envía el consentimiento informado para ${procedure}.`,
               ...(r.documentCode ? [`Código de documento: ${r.documentCode}`] : []),
@@ -258,8 +258,8 @@ export async function createRemoteAction(
         await sendEmail({
           to: p.email,
           subject: kind === "anamnesis"
-            ? "Tu ficha de salud · ALBAR"
-            : `Consentimiento informado · ${procedure}${r.documentCode ? ` (${r.documentCode})` : ""} · ALBAR`,
+            ? "Tu ficha de salud · Magnolia Derm"
+            : `Consentimiento informado · ${procedure}${r.documentCode ? ` (${r.documentCode})` : ""} · Magnolia Derm`,
           ...m,
           idempotencyKey: `remote-${r.token}`,
         });

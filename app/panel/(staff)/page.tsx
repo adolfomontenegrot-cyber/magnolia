@@ -140,7 +140,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
   );
 
   const targetPros = proFilter ? pros.filter(p => p.id === proFilter) : pros.filter(p => p.active);
-  const headerTitle = proFilter ? proName(proFilter) : "Sillón ALBAR · Todos los profesionales";
+  const headerTitle = proFilter ? proName(proFilter) : "Magnolia Derm · Todos los profesionales";
 
   const calDays: CalDayData[] = await Promise.all(calDates.map(async d => {
     const cal = await calendarBusyOn(d);

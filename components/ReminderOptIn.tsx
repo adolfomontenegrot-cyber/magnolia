@@ -24,7 +24,7 @@ export default function ReminderOptIn({ bookingId }: { bookingId: string }) {
         <>
           <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13 }}>
             <input type="checkbox" checked={promos} onChange={e => setPromos(e.target.checked)} />
-            También quiero recibir novedades y promociones de ALBAR
+            También quiero recibir novedades y promociones de Magnolia Derm
           </label>
           <button className="btn btn-primary" disabled={state === "busy"}
             onClick={async () => { setState("busy"); setState(await subscribePush({ bookingId, promos })); }}>

@@ -89,7 +89,7 @@ export default async function VentasPage({ searchParams }: { searchParams: Promi
           </tbody>
         </table>
       </div>
-      <p className="muted" style={{ fontSize: 12 }}>El n° de comprobante es interno de ALBAR; no reemplaza la boleta del SII.</p>
+      <p className="muted" style={{ fontSize: 12 }}>El n° de comprobante es interno de Magnolia Derm; no reemplaza la boleta del SII.</p>
     </>
   );
 }
