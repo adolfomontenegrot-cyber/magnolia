@@ -11,7 +11,7 @@ export const pushReady = () => !!(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && pr
 let configured = false;
 function setup() {
   if (configured) return;
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:contacto@albar.cl", process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!, process.env.VAPID_PRIVATE_KEY!);
+  webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:contacto@magnoliaderm.cl", process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!, process.env.VAPID_PRIVATE_KEY!);
   configured = true;
 }
 
@@ -43,7 +43,7 @@ export async function sendTomorrowReminders(): Promise<{ bookings: number; sent:
     const subs = await subscriptionsForBooking(b.id);
     for (const s of subs) {
       if (await sendPush(s, {
-        title: "Mañana tienes hora en ALBAR",
+        title: "Mañana tienes hora en Magnolia Derm",
         body: `${b.treatmentName} a las ${b.start}. Si no puedes venir, avísanos para liberar la hora.`,
         url: `/reservar/resultado?b=${b.id}`,
         tag: `recordatorio-${b.id}`,
@@ -66,7 +66,7 @@ export async function sendTomorrowReminders(): Promise<{ bookings: number; sent:
       try {
         await sendEmail({
           to: b.email,
-          subject: `Recordatorio: mañana ${b.start} en ALBAR (${b.treatmentName})`,
+          subject: `Recordatorio: mañana ${b.start} en Magnolia Derm (${b.treatmentName})`,
           ...m,
           idempotencyKey: `recordatorio-${b.id}`,
         });

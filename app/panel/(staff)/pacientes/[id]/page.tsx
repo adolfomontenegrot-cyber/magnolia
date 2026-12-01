@@ -126,7 +126,7 @@ export default async function FichaPage({ params, searchParams }: { params: Prom
         </div>
       </div>
 
-      {/* Banner verde bosque ALBAR del paciente */}
+      {/* Banner Magnolia Derm del paciente */}
       <section className="pt-hero">
         <div className="pt-hero-info">
           <div className="pt-hero-name">

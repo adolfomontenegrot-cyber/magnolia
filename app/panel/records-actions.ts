@@ -150,7 +150,7 @@ async function quoteText(id: string) {
   const q = (await getQuote(id))!;
   const p = (await getPatient(q.patientId))!;
   const link = `${baseUrl()}/presupuesto/${q.token}`;
-  return { q, p, link, msg: `Hola ${p.firstName}, te enviamos tu presupuesto de ALBAR por ${clp(q.total)}. Puedes verlo aquí: ${link}` };
+  return { q, p, link, msg: `Hola ${p.firstName}, te enviamos tu presupuesto de Magnolia Derm por ${clp(q.total)}. Puedes verlo aquí: ${link}` };
 }
 
 export async function quoteWhatsappAction(id: string): Promise<{ url?: string; error?: string }> {
@@ -172,12 +172,12 @@ async function sendQuoteEmail(id: string, by: string): Promise<Result> {
   try {
     await sendEmail({
       to: p.email,
-      subject: `Tu presupuesto ALBAR N° ${q.number}`,
+      subject: `Tu presupuesto Magnolia Derm N° ${q.number}`,
       html: `<p>Hola ${esc(p.firstName)},</p><p>Te enviamos el presupuesto de tu plan de tratamiento.</p>
         <table style="width:100%;max-width:480px;border-collapse:collapse">${rows}<tr><td style="border-top:1px solid #ccc;padding-top:6px"><b>Total</b></td><td style="border-top:1px solid #ccc;text-align:right"><b>${clp(q.total)}</b></td></tr></table>
         ${q.note ? `<p>${esc(q.note)}</p>` : ""}<p>Válido hasta el ${formatDateLong(addDays(q.date, q.validDays)).toLowerCase()}.</p>
-        <p><a href="${link}">Ver y aceptar el presupuesto</a></p><p>ALBAR</p>`,
-      text: `Hola ${p.firstName}, te enviamos tu presupuesto ALBAR N° ${q.number} por ${clp(q.total)}. Míralo aquí: ${link}`,
+        <p><a href="${link}">Ver y aceptar el presupuesto</a></p><p>Magnolia Derm</p>`,
+      text: `Hola ${p.firstName}, te enviamos tu presupuesto Magnolia Derm N° ${q.number} por ${clp(q.total)}. Míralo aquí: ${link}`,
       idempotencyKey: `quote-${q.id}-${Date.now()}`,
     });
   } catch (e) {
@@ -321,6 +321,6 @@ export async function quickLinkAction(patientId: string): Promise<{ error?: stri
   const url = `${baseUrl()}/mi-hora/${await quickToken(p.id)}`;
   let d = p.phone.replace(/\D/g, "");
   if (d.length === 9 && d.startsWith("9")) d = `56${d}`;
-  const msg = `Hola ${p.firstName}, aquí puedes agendar tu próxima sesión en ALBAR en un minuto: ${url}`;
+  const msg = `Hola ${p.firstName}, aquí puedes agendar tu próxima sesión en Magnolia Derm en un minuto: ${url}`;
   return { url, wa: `https://wa.me/${d.length >= 10 ? d : ""}?text=${encodeURIComponent(msg)}` };
 }

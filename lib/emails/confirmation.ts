@@ -7,10 +7,9 @@ import { clp, formatDateLong } from "../time";
 
 const h = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const C = { bg: "#f4f1ea", card: "#ffffff", ink: "#1d2a20", muted: "#5d6b60", line: "#e3ded2", accent: "#375a3b", accentInk: "#ffffff" };
+const C = { bg: "#FAF6F4", card: "#FFFFFF", ink: "#4A3533", muted: "#6B5350", line: "#E6DBD7", accent: "#8E5D58", accentInk: "#FFFFFF" };
 
 export function confirmationEmail(b: Booking) {
-  const maka = b.source === "web-maka";
   const first = b.name.trim().split(/\s+/)[0] || b.name;
   const when = `${formatDateLong(b.date)}, ${b.start} a ${b.end} hrs`;
   const rest = Math.max(0, b.price - b.deposit);
@@ -22,10 +21,8 @@ export function confirmationEmail(b: Booking) {
     maps: mapsUrl(),
   };
 
-  const subject = maka
-    ? `Tu ${b.treatmentName.toLowerCase()} con ${b.professionalName || "la Dra. Makarena Berenguela"} está confirmada`
-    : `Tu hora en ALBAR está confirmada: ${formatDateLong(b.date).toLowerCase()}, ${b.start}`;
-  const intro = maka ? "Tu hora está confirmada. Te espero." : "Tu hora está confirmada. Te esperamos.";
+  const subject = `Tu hora en Magnolia Derm está confirmada: ${formatDateLong(b.date).toLowerCase()}, ${b.start}`;
+  const intro = "Tu hora está confirmada. Te esperamos.";
 
   const rows: [string, string][] = [
     ["Tratamiento", h(b.treatmentName)],
@@ -33,20 +30,20 @@ export function confirmationEmail(b: Booking) {
     ["Día y hora", h(when)],
     ["Dónde", `${h(CLINIC_NAME)}<br>${h(CLINIC_ADDRESS)}<br><a href="${h(links.maps)}" style="color:${C.accent}">Ver en el mapa</a>`],
     ["Abono pagado", clp(b.deposit)],
-    ...(rest > 0 ? [["Pagas en la clínica", clp(rest)] as [string, string]] : []),
+    ...(rest > 0 ? [["Pagas en el centro", clp(rest)] as [string, string]] : []),
   ];
 
   const button = (href: string, label: string, primary = false) =>
-    `<a href="${h(href)}" style="display:inline-block;margin:4px 6px 4px 0;padding:11px 18px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14px;${
+    `<a href="${h(href)}" style="display:inline-block;margin:4px 6px 4px 0;padding:11px 18px;border-radius:4px;text-decoration:none;font-weight:600;font-size:14px;${
       primary ? `background:${C.accent};color:${C.accentInk};` : `border:1px solid ${C.line};color:${C.ink};`}">${label}</a>`;
 
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
 <body style="margin:0;background:${C.bg};font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:${C.ink}">
 <div style="display:none;max-height:0;overflow:hidden">${h(when)} · ${h(CLINIC_ADDRESS)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bg};padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${C.card};border:1px solid ${C.line};border-radius:4px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${C.card};border:1px solid ${C.line};border-radius:6px">
 <tr><td style="padding:28px 28px 8px">
-  <img src="${baseUrl()}/brand/wordmark-dark.png" alt="ALBAR" width="120" style="display:block;margin-bottom:20px">
+  <img src="${baseUrl()}/brand/wordmark-dark.png" alt="Magnolia Derm" width="150" style="display:block;margin-bottom:20px">
   <h1 style="font-size:24px;font-weight:500;margin:0 0 8px">Hola ${h(first)}:</h1>
   <p style="margin:0 0 20px;color:${C.muted};font-size:15px;line-height:1.5">${intro}</p>
 </td></tr>

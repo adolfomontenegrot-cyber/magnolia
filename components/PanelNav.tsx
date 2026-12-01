@@ -115,9 +115,9 @@ export default function PanelNav({ role = "admin", userName = "Recepción" }: { 
         <button type="button" className="pnl-burger" onClick={() => setOpen(o => !o)} aria-label="Abrir menú" aria-expanded={open}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <Link className="pnl-brand" href="/panel" aria-label="Panel ALBAR">
+        <Link className="pnl-brand" href="/panel" aria-label="Panel Magnolia Derm">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/wordmark-dark.png" alt="ALBAR" width={96} height={36} />
+          <img src="/brand/wordmark-dark.svg" alt="Magnolia Derm" width={118} height={36} />
         </Link>
         <span className="muted" style={{ fontSize: 13, marginLeft: "auto" }}>{userName}</span>
       </div>
@@ -126,9 +126,9 @@ export default function PanelNav({ role = "admin", userName = "Recepción" }: { 
 
       <aside className={`pnl-side${collapsed ? " is-collapsed" : ""}${open ? " is-open" : ""}`} aria-label="Menú del panel">
         <div className="pnl-side-head">
-          <Link className="pnl-brand" href="/panel" onClick={() => setOpen(false)} aria-label="Panel ALBAR">
+          <Link className="pnl-brand" href="/panel" onClick={() => setOpen(false)} aria-label="Panel Magnolia Derm">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/wordmark-dark.png" alt="ALBAR" width={112} height={42} />
+            <img src="/brand/wordmark-dark.svg" alt="Magnolia Derm" width={130} height={40} />
           </Link>
           <button
             type="button"
@@ -163,7 +163,7 @@ export default function PanelNav({ role = "admin", userName = "Recepción" }: { 
             <span className="pnl-avatar" aria-hidden="true">{initials(userName)}</span>
             <div className="pnl-user-info">
               <b>{userName}</b>
-              <span>ALBAR · {role === "pro" ? "Profesional" : "Recepción"}</span>
+              <span>Magnolia Derm · {role === "pro" ? "Profesional" : "Recepción"}</span>
               <div className="pnl-user-links">
                 <Link href="/" target="_blank">Ver sitio</Link>
                 <span>·</span>

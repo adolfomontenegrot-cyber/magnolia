@@ -6,8 +6,8 @@ import { clp } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Reservar hora · ALBAR Clínica Dental y Estética",
-  description: "Elige tu tratamiento, revisa horarios disponibles en tiempo real y reserva tu hora online en ALBAR.",
+  title: "Reservar hora · Magnolia Derm",
+  description: "Elige tu tratamiento, revisa horarios disponibles en tiempo real y reserva tu hora online en Magnolia Derm.",
 };
 
 export default async function ReservarIndexPage({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {

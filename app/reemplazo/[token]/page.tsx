@@ -6,10 +6,10 @@ import { formatDateLong } from "@/lib/time";
 import { respond } from "./actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Reemplazo · ALBAR", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Reemplazo · Magnolia Derm", robots: { index: false, follow: false } };
 
 const RESULT: Record<string, string> = {
-  tomada: "¡Listo! La paciente quedó contigo. Ya le avisamos del cambio y el evento se actualizó en Sillón ALBAR.",
+  tomada: "¡Listo! La paciente quedó contigo. Ya le avisamos del cambio y el evento se actualizó en Box Magnolia.",
   ya_tomada: "Gracias. Otra persona ya tomó este reemplazo.",
   no_puede: "Ya no estás libre a esa hora (tienes otra reserva o un evento en tu calendario), así que no pudimos asignártela.",
   anotado: "Anotado. Gracias por responder.",

@@ -22,16 +22,16 @@ export default async function VerFicha({ params }: { params: Promise<{ id: strin
       <p className="crumbs"><Link href="/panel/pacientes">Pacientes</Link> / <Link href={`/panel/pacientes/${p.id}?tab=fichas`}>{fullName(p)}</Link></p>
       <section className="panel-box">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="on-light" src="/brand/wordmark-dark.png" alt="ALBAR" width={100} height={37} />
+        <img className="on-light" src="/brand/wordmark-dark.svg" alt="Magnolia Derm" width={125} height={38} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="on-dark" src="/brand/wordmark-white.png" alt="ALBAR" width={100} height={37} />
+        <img className="on-dark" src="/brand/wordmark-white.svg" alt="Magnolia Derm" width={125} height={38} />
         <h1 style={{ margin: "8px 0 2px", fontSize: "2.2rem" }}>{tpl?.name}</h1>
         <p className="muted" style={{ marginTop: 0 }}>{fullName(p)} · ficha {p.ficha}{p.rut && ` · RUT ${p.rut}`} · {f.professionalName} · {when(f.createdAt)}</p>
         <FormView form={f} />
       </section>
       <div className="no-print" style={{ marginTop: 14, display: "flex", gap: 10, flexWrap: "wrap" }}>
         {f.type === "receta" && typeof f.data.texto === "string" && (
-          <WhatsAppShare phone={p.phone} text={`Hola ${p.firstName}, estas son tus ${String(f.data.tipo || "indicaciones").toLowerCase()} de ALBAR:\n\n${f.data.texto}\n\n${f.professionalName}`} />
+          <WhatsAppShare phone={p.phone} text={`Hola ${p.firstName}, estas son tus ${String(f.data.tipo || "indicaciones").toLowerCase()} de Magnolia Derm:\n\n${f.data.texto}\n\n${f.professionalName}`} />
         )}
         <PrintButton />
       </div>

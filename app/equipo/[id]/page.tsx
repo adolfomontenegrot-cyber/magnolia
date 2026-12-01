@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const p = await getProfessional((await params).id);
   if (!p) return {};
   return {
-    title: `${p.name} · ALBAR`,
-    description: `${p.title || "Profesional de ALBAR"}. Revisa sus tratamientos y reserva tu hora online.`,
+    title: `${p.name} · Magnolia Derm`,
+    description: `${p.title || "Especialista de Magnolia Derm"}. Revisa sus tratamientos y reserva tu hora online.`,
     openGraph: p.photo ? { images: [photoUrl(p.photo)] } : undefined,
   };
 }
@@ -41,16 +41,16 @@ export default async function EquipoPage({ params }: { params: Promise<{ id: str
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img src={photoUrl(p.photo)} alt={p.name} />
                 // eslint-disable-next-line @next/next/no-img-element
-                : <img src="/brand/symbol-sage.png" alt="" style={{ objectFit: "contain", padding: "30%" }} />}
+                : <img src="/brand/symbol-accent.svg" alt="" style={{ objectFit: "contain", padding: "30%" }} />}
             </div>
             <div>
               <span className="tag">{p.title}</span>
               <h1 style={{ margin: "8px 0 16px" }}>{p.name}</h1>
               {p.bio && <p className="bio">{p.bio}</p>}
-              {p.fillsGaps && days.length > 0 && <p className="muted" style={{ marginTop: 20 }}>Atiende en los horarios disponibles de la clínica. Revisa sus horas libres al reservar.</p>}
+              {p.fillsGaps && days.length > 0 && <p className="muted" style={{ marginTop: 20 }}>Atiende en los horarios disponibles del centro. Revisa sus horas libres al reservar.</p>}
               {!p.fillsGaps && days.length > 0 && (
                 <>
-                  <b style={{ display: "block", marginTop: 20 }}>Atiende en ALBAR</b>
+                  <b style={{ display: "block", marginTop: 20 }}>Atiende en Magnolia Derm</b>
                   <div className="days-chips">
                     {days.map(({ d, h }) => <span key={d}>{WEEKDAYS[d]} {h.open}–{h.close}</span>)}
                   </div>
@@ -58,7 +58,6 @@ export default async function EquipoPage({ params }: { params: Promise<{ id: str
               )}
               <div className="ctas">
                 {first && <Link className="btn btn-primary" href={`/reservar/${first.id}?p=${p.id}`}>Reservar con {p.name.split(" ").slice(0, 2).join(" ")}</Link>}
-                {p.id === "maka" && <Link className="btn btn-ghost" href="/dra-berenguela">Ver su web</Link>}
               </div>
             </div>
           </div>

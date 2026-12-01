@@ -37,9 +37,9 @@ export default async function VerConsentimiento({ params }: { params: Promise<{ 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="on-light" src="/brand/wordmark-dark.png" alt="ALBAR" width={100} height={37} />
+            <img className="on-light" src="/brand/wordmark-dark.svg" alt="Magnolia Derm" width={125} height={38} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="on-dark" src="/brand/wordmark-white.png" alt="ALBAR" width={100} height={37} />
+            <img className="on-dark" src="/brand/wordmark-white.svg" alt="Magnolia Derm" width={125} height={38} />
           </div>
           <div style={{ textAlign: "right", fontSize: 13 }}>
             {c.documentCode && <div><b>{c.documentCode}</b></div>}

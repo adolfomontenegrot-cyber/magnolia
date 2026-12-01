@@ -13,11 +13,13 @@ export type CarouselTreatment = {
 // Título con la categoría en cursiva cuando se filtra: "Tratamientos de labios".
 const TITLE: Record<string, [string, string]> = {
   evaluacion: ["Tu", "evaluación"],
-  nariz: ["Tratamientos de", "nariz"],
+  cosmetologia: ["Cosmetología y", "cuidado de la piel"],
+  nariz: ["Rinomodelación", "sin cirugía"],
   labios: ["Tratamientos de", "labios"],
-  armonizacion: ["Ácido", "hialurónico"],
+  armonizacion: ["Armonización", "facial"],
   toxina: ["Toxina", "botulínica"],
-  dental: ["Tratamientos", "dentales"],
+  pabellon: ["Procedimientos en", "pabellón"],
+  dental: ["Estética", "dental"],
 };
 
 /**

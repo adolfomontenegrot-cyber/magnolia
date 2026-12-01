@@ -28,7 +28,7 @@ export async function onBookingConfirmed(b: Booking): Promise<void> {
       const m = confirmationEmail(b);
       await sendEmail({
         to: b.email, subject: m.subject, html: m.html, text: m.text,
-        attachments: [{ filename: "reserva-albar.ics", content: bookingIcs(b), contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
+        attachments: [{ filename: "reserva-magnolia-derm.ics", content: bookingIcs(b), contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
         idempotencyKey: `confirmacion-${b.id}`,
       });
     } catch (e) {
@@ -63,14 +63,14 @@ export async function onBookingCancelled(b: Booking): Promise<void> {
   }).catch(e => console.error("Correo de cancelación", b.id, (e as Error).message));
 }
 
-/** Arriendo pagado: correo al dentista con el .ics y aviso a quien administra los arriendos. */
+/** Arriendo pagado: correo al profesional con el .ics y aviso a quien administra los arriendos. */
 async function onRentalConfirmed(b: Booking): Promise<void> {
   const when = `${formatDateLong(b.date)}, ${b.start} a ${b.end}`;
   if (b.email && emailReady()) {
     const m = simpleEmail({
       greeting: `Hola ${b.name.split(" ")[0]}:`,
       paragraphs: [
-        "Tu arriendo del sillón está confirmado.",
+        "Tu arriendo de box está confirmado.",
         `Día y horario: ${when}.`,
         `Dónde: ${CLINIC_NAME}, ${CLINIC_ADDRESS}.`,
         `Pagado: ${clp(b.price)}.`,
@@ -81,7 +81,7 @@ async function onRentalConfirmed(b: Booking): Promise<void> {
     try {
       await sendEmail({
         to: b.email, subject: `Arriendo confirmado: ${formatDateLong(b.date).toLowerCase()}, ${b.start}–${b.end}`, ...m,
-        attachments: [{ filename: "arriendo-albar.ics", content: bookingIcs(b), contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
+        attachments: [{ filename: "arriendo-magnolia-derm.ics", content: bookingIcs(b), contentType: "text/calendar; charset=utf-8; method=PUBLISH" }],
         idempotencyKey: `arriendo-${b.id}`,
       });
     } catch (e) {
@@ -94,7 +94,7 @@ async function onRentalConfirmed(b: Booking): Promise<void> {
   if (admin && emailReady()) {
     const m = simpleEmail({
       greeting: "Nuevo arriendo pagado:",
-      paragraphs: [`${b.name} · ${when} · ${clp(b.price)}.`, `Teléfono: ${b.phone} · Correo: ${b.email}${b.note ? ` · Nota: ${b.note}` : ""}`, "Ya quedó anotado en Sillón ALBAR."],
+      paragraphs: [`${b.name} · ${when} · ${clp(b.price)}.`, `Teléfono: ${b.phone} · Correo: ${b.email}${b.note ? ` · Nota: ${b.note}` : ""}`, "Ya quedó anotado en Box Magnolia."],
       buttons: [{ label: "Ver en el panel", href: `${baseUrl()}/panel?d=${b.date}`, primary: true }],
     });
     await sendEmail({ to: admin, subject: `Arriendo pagado: ${b.name}, ${formatDateLong(b.date).toLowerCase()} ${b.start}`, ...m, idempotencyKey: `arriendo-aviso-${b.id}` })

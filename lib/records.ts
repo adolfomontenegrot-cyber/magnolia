@@ -432,7 +432,7 @@ const toConsent = (r: Row): Consent => ({
   professionalTitle: S(r.professional_title), professionalRut: S(r.professional_rut), professionalRnpi: S(r.professional_rnpi),
 });
 
-/** Genera el próximo código único legible del consentimiento (ej. ALBAR-CI-2026-00001). */
+/** Genera el próximo código único legible del consentimiento (ej. MAGNOLIA-CI-2026-00001). */
 export async function nextConsentDocumentCode(): Promise<string> {
   await ensureDb();
   const year = Number(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric" }).format(new Date())) || new Date().getUTCFullYear();
@@ -443,7 +443,7 @@ export async function nextConsentDocumentCode(): Promise<string> {
     [year],
   );
   const seq = Number(row?.seq ?? 1);
-  return `ALBAR-CI-${year}-${String(seq).padStart(5, "0")}`;
+  return `MAGNOLIA-CI-${year}-${String(seq).padStart(5, "0")}`;
 }
 
 export type NewConsentInput = {

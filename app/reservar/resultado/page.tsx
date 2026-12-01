@@ -19,7 +19,7 @@ export default async function Resultado({ searchParams }: { searchParams: Promis
   const { kind, title, text } = describeResult(b);
   const fullPaid = !!b && b.deposit >= b.price && b.deposit > 0;
   const waConfirm = b && b.status === "confirmada"
-    ? clinicWhatsapp(`Hola ALBAR, confirmo mi reserva de ${b.treatmentName} para el ${formatDateLong(b.date)} a las ${b.start} (Paciente: ${b.name}).`)
+    ? clinicWhatsapp(`Hola Magnolia Derm, confirmo mi reserva de ${b.treatmentName} para el ${formatDateLong(b.date)} a las ${b.start} (Paciente: ${b.name}).`)
     : null;
   const action: React.ReactNode =
     kind === "retry" && b ? <form action={retryPayment.bind(null, b.id)}><button className="btn btn-primary">{fullPaid ? `Pagar ${clp(b.deposit)}` : `Pagar abono de ${clp(b.deposit)}`}</button></form>
@@ -33,7 +33,7 @@ export default async function Resultado({ searchParams }: { searchParams: Promis
       <main className="wrap">
         <div className="result">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/symbol-sage.png" alt="" width={80} height={61} style={{ marginBottom: 12 }} />
+          <img src="/brand/symbol-accent.svg" alt="" width={80} height={80} style={{ marginBottom: 12 }} />
           <h1>{title}</h1>
           <p className="muted">{text}</p>
           {b && (

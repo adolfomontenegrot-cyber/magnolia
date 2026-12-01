@@ -17,7 +17,7 @@ function safeEqual(a: string, b: string): boolean {
 
 function redirectError(code: string) {
   const res = NextResponse.redirect(`${baseUrl()}/panel/login?err=${encodeURIComponent(code)}`);
-  res.cookies.delete("albar_g_state");
+  res.cookies.delete("magnolia_g_state");
   return res;
 }
 
@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
 
   const code = sp.get("code") || "";
   const state = sp.get("state") || "";
-  const savedState = req.cookies.get("albar_g_state")?.value || "";
+  const savedState = req.cookies.get("magnolia_g_state")?.value || "";
   if (!code || !safeEqual(state, savedState)) return redirectError("oauth_failed");
 
   let email = "";
@@ -62,6 +62,6 @@ export async function GET(req: NextRequest) {
   });
 
   const res = NextResponse.redirect(`${baseUrl()}/panel`);
-  res.cookies.delete("albar_g_state");
+  res.cookies.delete("magnolia_g_state");
   return res;
 }

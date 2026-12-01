@@ -7,7 +7,7 @@ import { fullName, getPatient, getRemoteRequest } from "@/lib/records";
 import { sendConsentCodeAction, submitRemoteConsentAction, submitRemoteFormAction } from "../actions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Tu ficha · ALBAR", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Tu ficha · Magnolia Derm", robots: { index: false, follow: false } };
 
 function maskEmail(email: string): string {
   const [u, dom] = email.split("@");

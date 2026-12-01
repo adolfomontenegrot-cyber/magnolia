@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ALBAR Clínica Dental y Estética",
-    short_name: "ALBAR",
-    description: "Reserva tu hora en ALBAR y recibe recordatorios de tus citas.",
+    name: "Magnolia Derm · Centro de Estética & Bienestar",
+    short_name: "Magnolia Derm",
+    description: "Reserva tu hora en Magnolia Derm y recibe recordatorios de tus citas.",
     start_url: "/?app=1",
     scope: "/",
     display: "standalone",
-    background_color: "#f4f1eb",
-    theme_color: "#375a3b",
+    background_color: "#FAF6F4",
+    theme_color: "#8E5D58",
     lang: "es-CL",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

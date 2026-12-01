@@ -1,6 +1,6 @@
-# ALBAR · web de reservas
+# Magnolia Derm · Web de Reservas y Gestión Clínica
 
-Sitio de ALBAR Clínica Dental y Estética. El paciente elige un tratamiento, escoge día y hora y paga un abono con Mercado Pago. El equipo administra todo desde el panel interno.
+Sitio web de **Magnolia Derm · Centro de Estética & Bienestar** (Medio Oriente 1050, oficina 601, Viña del Mar). El paciente elige un tratamiento (cosmetología clínica, armonización orofacial o procedimientos en pabellón), escoge día y hora y paga un abono online. El equipo administra agendas, fichas clínicas, presupuestos y consentimientos desde el panel interno.
 
 ## Partes
 

@@ -145,7 +145,7 @@ function buildPersonalEventBody(b: Booking) {
       b.phone && `Teléfono: ${b.phone}`,
       b.email && `Correo: ${b.email}`,
       b.note && `Nota: ${b.note}`,
-      `Ver en panel ALBAR: ${panel}`,
+      `Ver en panel Magnolia Derm: ${panel}`,
     ].filter(Boolean).join("\n"),
     start: { dateTime: start.toISOString(), timeZone: "America/Santiago" },
     end: { dateTime: end.toISOString(), timeZone: "America/Santiago" },

@@ -11,7 +11,7 @@ export async function GET() {
   }
   const state = crypto.randomBytes(24).toString("base64url");
   const res = NextResponse.redirect(buildGoogleAuthUrl(state));
-  res.cookies.set("albar_g_state", state, {
+  res.cookies.set("magnolia_g_state", state, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

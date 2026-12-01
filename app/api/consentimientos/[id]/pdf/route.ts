@@ -18,7 +18,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   }
 
   let bytes = await getConsentPdfBytes(id);
-  const code = c.documentCode || `ALBAR-CI-${c.id.slice(0, 8).toUpperCase()}`;
+  const code = c.documentCode || `MAGNOLIA-CI-${c.id.slice(0, 8).toUpperCase()}`;
 
   // Respaldo para consentimientos históricos anteriores a la congelación automática de PDF.
   if (!bytes) {

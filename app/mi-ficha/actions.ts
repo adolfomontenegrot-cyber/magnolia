@@ -39,13 +39,13 @@ export async function requestCodeAction(_: PortalAuthState, fd: FormData): Promi
   try {
     await sendEmail({
       to: p.email,
-      subject: `Tu código para ver tu ficha en ALBAR: ${code}`,
-      text: `Hola ${p.firstName || "paciente"},\n\nTu código de verificación para ingresar a tu ficha en ALBAR Clínica Dental y Estética es:\n\n${code}\n\nEste código vence en 10 minutos. Si no lo pediste tú, puedes ignorar este correo.`,
-      html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;color:#1f3324;line-height:1.6">
-        <h2 style="color:#375a3b;margin-bottom:8px">ALBAR · Portal del paciente</h2>
+      subject: `Tu código para ver tu ficha en Magnolia Derm: ${code}`,
+      text: `Hola ${p.firstName || "paciente"},\n\nTu código de verificación para ingresar a tu ficha en Magnolia Derm · Centro de Estética & Bienestar es:\n\n${code}\n\nEste código vence en 10 minutos. Si no lo pediste tú, puedes ignorar este correo.`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;color:#4A3533;line-height:1.6">
+        <h2 style="color:#8E5D58;margin-bottom:8px">Magnolia Derm · Portal del paciente</h2>
         <p>Hola <b>${p.firstName || ""}</b>, usa este código para ver tu ficha clínica:</p>
-        <div style="font-size:32px;font-weight:700;letter-spacing:6px;background:#e4ebdd;color:#1f3324;padding:14px 20px;border-radius:10px;text-align:center;margin:18px 0">${code}</div>
-        <p style="font-size:13px;color:#5f6e62">Válido por 10 minutos. Si no lo solicitaste tú, ignora este correo.</p>
+        <div style="font-size:32px;font-weight:700;letter-spacing:6px;background:#EFE7E4;color:#4A3533;padding:14px 20px;border-radius:10px;text-align:center;margin:18px 0">${code}</div>
+        <p style="font-size:13px;color:#6B5350">Válido por 10 minutos. Si no lo solicitaste tú, ignora este correo.</p>
       </div>`,
     });
   } catch (e) {

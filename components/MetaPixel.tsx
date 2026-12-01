@@ -6,7 +6,7 @@ import { track } from "@/lib/pixel-client";
 
 // Páginas que no se informan a Meta: el panel, y las que llevan en la dirección el enlace privado de una reserva
 // (quien tenga ese enlace ve el nombre del paciente), un pago o un reemplazo.
-const PRIVATE = ["/panel", "/reemplazo", "/reservar/resultado", "/dra-berenguela/reservado", "/arriendo/resultado", "/pago-simulado"];
+const PRIVATE = ["/panel", "/reemplazo", "/reservar/resultado", "/arriendo/resultado", "/pago-simulado"];
 export const isPrivatePath = (p: string) => PRIVATE.some(x => p === x || p.startsWith(x + "/") || p.startsWith(x + "?"));
 
 /** Registra una visita en cada cambio de página. Va una vez, en el layout principal. */

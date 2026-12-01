@@ -10,6 +10,10 @@ export function CatIcon({ cat }: { cat: string }) {
       return <svg viewBox="0 0 64 64" {...common}><path d="M44 8l12 12" /><path d="M50 14l-8 8" /><rect x="18" y="20" width="14" height="32" rx="2" transform="rotate(45 25 36)" /><path d="M14 50l-8 8" /><path d="M30 26l4 4M25 31l4 4M20 36l4 4" /></svg>;
     case "dental":
       return <svg viewBox="0 0 64 64" {...common}><path d="M20 8c-8 0-12 6-12 14 0 9 4 12 6 20 2 9 3 16 8 16 4 0 4-12 10-12s6 12 10 12c5 0 6-7 8-16 2-8 6-11 6-20 0-8-4-14-12-14-6 0-8 3-12 3s-6-3-12-3z" /></svg>;
+    case "cosmetologia":
+      return <svg viewBox="0 0 64 64" {...common}><path d="M32 10c7 8 12 15 12 22a12 12 0 1 1-24 0c0-7 5-14 12-22z" /><path d="M32 22v22M24 34c4 0 8-3 8-7M40 38c-4 0-8-3-8-7" /></svg>;
+    case "pabellon":
+      return <svg viewBox="0 0 64 64" {...common}><rect x="10" y="14" width="44" height="36" rx="4" /><path d="M32 22v20M22 32h20" /></svg>;
     case "evaluacion":
       return <svg viewBox="0 0 64 64" {...common}><rect x="14" y="10" width="36" height="46" rx="3" /><path d="M24 10V6h16v4" /><path d="M22 26h20M22 34h20M22 42h12" /></svg>;
     default:

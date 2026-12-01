@@ -9,7 +9,7 @@ import { getPatient, getQuoteByToken, quoteExpires } from "@/lib/records";
 import { formatDateLong, todayCL } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Tu presupuesto · ALBAR", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Tu presupuesto · Magnolia Derm", robots: { index: false, follow: false } };
 
 export default async function PresupuestoPublico({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
@@ -25,11 +25,11 @@ export default async function PresupuestoPublico({ params }: { params: Promise<{
         <div className="quote-page">
           <section className="panel-box quote-doc">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="on-light" src="/brand/wordmark-dark.png" alt="ALBAR" width={120} height={45} />
+            <img className="on-light" src="/brand/wordmark-dark.svg" alt="Magnolia Derm" width={145} height={44} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="on-dark" src="/brand/wordmark-white.png" alt="ALBAR" width={120} height={45} />
+            <img className="on-dark" src="/brand/wordmark-white.svg" alt="Magnolia Derm" width={145} height={44} />
             <h1 style={{ fontSize: "2.2rem", margin: "12px 0 2px" }}>Presupuesto N° {q.number}</h1>
-            <p className="muted" style={{ margin: "0 0 14px", borderBottom: "1px solid var(--line)", paddingBottom: 8 }}>Plan de tratamiento personalizado · ALBAR · {CLINIC_ADDRESS}</p>
+            <p className="muted" style={{ margin: "0 0 14px", borderBottom: "1px solid var(--line)", paddingBottom: 8 }}>Plan de tratamiento personalizado · Magnolia Derm · {CLINIC_ADDRESS}</p>
             <p style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", margin: "0 0 12px" }}>
               <span>Paciente: <b>{p ? [p.firstName, p.lastName1, p.lastName2].filter(Boolean).join(" ") : "—"}</b></span>
               <span className="muted">{formatDateLong(q.date)}</span>

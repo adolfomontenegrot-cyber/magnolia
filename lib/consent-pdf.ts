@@ -8,7 +8,7 @@ import { CLINIC_ADDRESS, CLINIC_NAME } from "./clinic";
 export type SignatureMethod = "FES_EMAIL_OTP_6" | "PRESENCIAL_TRAZO" | "REMOTO_TRAZO";
 
 export type ConsentSnapshot = {
-  schema: "albar-consent-fes-v1";
+  schema: "magnolia-consent-fes-v1";
   document_code: string;
   clinic: {
     name: string;
@@ -117,7 +117,7 @@ export function buildConsentSnapshot(input: Omit<ConsentSnapshot, "schema" | "cl
   contentSha256: string;
 } {
   const snapshot: ConsentSnapshot = {
-    schema: "albar-consent-fes-v1",
+    schema: "magnolia-consent-fes-v1",
     clinic: { name: CLINIC_NAME, address: CLINIC_ADDRESS },
     ...input,
   };
@@ -198,11 +198,11 @@ async function embedDataUrlImage(pdf: PDFDocument, dataUrl?: string): Promise<PD
 }
 
 const COLOR = {
-  ink: rgb(0x1d / 255, 0x2a / 255, 0x20 / 255),
-  accent: rgb(0x37 / 255, 0x5a / 255, 0x3b / 255),
-  muted: rgb(0x5d / 255, 0x6b / 255, 0x60 / 255),
-  line: rgb(0xdc / 255, 0xd6 / 255, 0xc8 / 255),
-  cream: rgb(0xf7 / 255, 0xf5 / 255, 0xef / 255),
+  ink: rgb(0x4a / 255, 0x35 / 255, 0x33 / 255),
+  accent: rgb(0x8e / 255, 0x5d / 255, 0x58 / 255),
+  muted: rgb(0x6b / 255, 0x53 / 255, 0x50 / 255),
+  line: rgb(0xe6 / 255, 0xdb / 255, 0xd7 / 255),
+  cream: rgb(0xfa / 255, 0xf6 / 255, 0xf4 / 255),
   white: rgb(1, 1, 1),
 };
 
@@ -240,7 +240,7 @@ export async function generateConsentPdf(
   pdf.setTitle(`Consentimiento Informado ${snapshot.document_code} - ${snapshot.clinic.name}`);
   pdf.setAuthor(snapshot.clinic.name);
   pdf.setSubject(`Consentimiento informado: ${snapshot.procedure}`);
-  pdf.setCreator("ALBAR FES v1");
+  pdf.setCreator("Magnolia Derm FES v1");
   pdf.setCreationDate(new Date(snapshot.signature.signed_at_utc || Date.now()));
 
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
@@ -274,10 +274,10 @@ export async function generateConsentPdf(
       const dims = logoImg.scale(targetH / logoImg.height);
       p.drawImage(logoImg, { x: MARGIN_X, y: cy - dims.height + 6, width: dims.width, height: dims.height });
     } else {
-      p.drawText("ALBAR", { x: MARGIN_X, y: cy - 10, size: compact ? 15 : 18, font: bold, color: COLOR.ink });
+      p.drawText("Magnolia Derm", { x: MARGIN_X, y: cy - 10, size: compact ? 15 : 18, font: bold, color: COLOR.ink });
     }
 
-    const codeLabel = winAnsiSafe(snapshot.document_code || "ALBAR-CI");
+    const codeLabel = winAnsiSafe(snapshot.document_code || "MAGNOLIA-CI");
     const codeW = bold.widthOfTextAtSize(codeLabel, 9.5);
     p.drawText(codeLabel, { x: PAGE_W - MARGIN_X - codeW, y: cy - 2, size: 9.5, font: bold, color: COLOR.accent });
 
@@ -416,7 +416,7 @@ export async function generateConsentPdf(
 
   drawCheckbox(page, MARGIN_X + 10, y - 48, snapshot.photo_authorization.marketing);
   page.drawText(
-    winAnsiSafe(`Publicación educativa en redes sociales y sitio web de ALBAR: ${snapshot.photo_authorization.marketing ? "AUTORIZO (Sí)" : "NO AUTORIZO (No)"}`),
+    winAnsiSafe(`Publicación educativa en redes sociales y sitio web de Magnolia Derm: ${snapshot.photo_authorization.marketing ? "AUTORIZO (Sí)" : "NO AUTORIZO (No)"}`),
     { x: MARGIN_X + 26, y: y - 46, size: 8.5, font: regular, color: COLOR.ink },
   );
 
@@ -526,7 +526,7 @@ export async function generateConsentPdf(
 
   // Nota legal al pie del certificado
   page.drawText(
-    winAnsiSafe("Documento inmutable generado por ALBAR. Cualquier alteración invalida el hash SHA-256 registrado."),
+    winAnsiSafe("Documento inmutable generado por Magnolia Derm. Cualquier alteración invalida el hash SHA-256 registrado."),
     { x: MARGIN_X + 10, y: y - certBoxH + 7, size: 7.3, font: regular, color: COLOR.muted },
   );
 

@@ -38,9 +38,9 @@ export default async function FichaCompleta({ params }: { params: Promise<{ id: 
       <article className="print-doc">
         <header>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="on-light" src="/brand/wordmark-dark.png" alt="ALBAR" width={110} height={41} />
+          <img className="on-light" src="/brand/wordmark-dark.svg" alt="Magnolia Derm" width={135} height={41} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="on-dark" src="/brand/wordmark-white.png" alt="ALBAR" width={110} height={41} />
+          <img className="on-dark" src="/brand/wordmark-white.svg" alt="Magnolia Derm" width={135} height={41} />
           <h1 style={{ fontSize: "2.2rem", margin: "8px 0 4px" }}>Ficha clínica · {fullName(p)}</h1>
           <p className="muted" style={{ margin: 0 }}>Ficha {p.ficha}{p.rut && ` · RUT ${p.rut}`}{p.birthdate && ` · nac. ${fmt(p.birthdate)}`}{p.gender && ` · ${p.gender}`}{p.phone && ` · ${p.phone}`}{p.email && ` · ${p.email}`}</p>
           <p className="muted" style={{ margin: "2px 0 0", fontSize: 12 }}>{[p.address, p.comuna].filter(Boolean).join(", ")}{p.prevision && ` · ${p.prevision}`}{p.emergency && ` · emergencia: ${p.emergency}`} · impreso por {user.name} el {when(new Date().toISOString())}</p>

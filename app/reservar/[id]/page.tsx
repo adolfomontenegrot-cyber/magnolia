@@ -13,9 +13,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const t = await getTreatment((await params).id);
   if (!t) return {};
-  const title = `${t.name} en Viña del Mar · ALBAR`;
+  const title = `${t.name} en Viña del Mar · Magnolia Derm`;
   const description = `${t.description} Reserva tu hora online.`;
-  return { title, description, openGraph: { title, description, siteName: "ALBAR", locale: "es_CL", type: "website", images: [{ url: "/brand/hero.jpg", width: 900, height: 900 }] } };
+  return { title, description, openGraph: { title, description, siteName: "Magnolia Derm", locale: "es_CL", type: "website", images: [{ url: "/brand/og-preview.png", width: 1200, height: 630 }] } };
 }
 
 export default async function ReservarPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ p?: string }> }) {

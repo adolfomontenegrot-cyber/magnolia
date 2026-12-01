@@ -54,7 +54,7 @@ export async function sendConsentCodeAction(token: string): Promise<Result> {
   const m = simpleEmail({
     greeting: `Hola ${p.firstName}:`,
     paragraphs: [
-      `Tu código personal para firmar electrónicamente el consentimiento informado de ${r.procedure}${docLabel} en ALBAR es:`,
+      `Tu código personal para firmar electrónicamente el consentimiento informado de ${r.procedure}${docLabel} en Magnolia Derm es:`,
       `${code}`,
       "No compartas este código con nadie: solo tú lo recibes para validar tu firma electrónica simple (Ley 19.799).",
     ],
@@ -64,7 +64,7 @@ export async function sendConsentCodeAction(token: string): Promise<Result> {
   try {
     const sent = await sendEmail({
       to: p.email,
-      subject: `Tu código de firma ALBAR: ${code}`,
+      subject: `Tu código de firma Magnolia Derm: ${code}`,
       ...m,
     });
     messageId = sent.id;
@@ -223,12 +223,12 @@ export async function submitRemoteConsentAction(token: string, _: unknown, fd: F
         `Hash de integridad SHA-256: ${contentSha256}`,
         "Adjuntamos tu copia oficial en formato PDF. Consérvala como respaldo personal de este documento.",
       ],
-      footnote: "Documento emitido por ALBAR Clínica Odontológica conforme a la Ley 19.799 y Ley 20.584.",
+      footnote: "Documento emitido por Magnolia Derm conforme a la Ley 19.799 y Ley 20.584.",
     });
     try {
       const sent = await sendEmail({
         to: p.email,
-        subject: `Copia de tu consentimiento firmado (${documentCode}) · ALBAR`,
+        subject: `Copia de tu consentimiento firmado (${documentCode}) · Magnolia Derm`,
         ...copyMail,
         attachments: [{ filename: `${documentCode}.pdf`, content: pdfBytes, contentType: "application/pdf" }],
         idempotencyKey: `consent-copy-${consentId}`,
