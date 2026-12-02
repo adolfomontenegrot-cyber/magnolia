@@ -1,4 +1,22 @@
 // Categorías y textos compartidos entre la web pública y el panel.
+export type RoomType = "sala" | "pabellon";
+
+export const ROOM_LABEL: Record<RoomType, string> = {
+  sala: "Sala de Procedimientos",
+  pabellon: "Pabellón de Cirugía Menor",
+};
+
+export const ROOM_SHORT: Record<RoomType, string> = {
+  sala: "Sala",
+  pabellon: "Pabellón",
+};
+
+export function normalizeRoom(value: unknown, cat?: string): RoomType {
+  if (value === "pabellon") return "pabellon";
+  if (value === "sala") return "sala";
+  return cat === "pabellon" ? "pabellon" : "sala";
+}
+
 export const CATS: Record<string, string> = {
   evaluacion: "Evaluación",
   cosmetologia: "Cosmetología y piel",

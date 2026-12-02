@@ -85,10 +85,11 @@ export async function createBooking(input: BookingInput): Promise<{ url?: string
         status: isFree ? "confirmada" : "pendiente_pago",
         paymentId: isFree && coupon ? `cupon:${coupon.code}` : "",
         paymentStatus: isFree ? "approved" : "",
-        source: input.site === "maka" ? "web-maka" : "web",
+        source: "web",
         createdAt: new Date(now).toISOString(),
         expiresAt: isFree ? "" : new Date(now + settings.holdMinutes * 60_000).toISOString(),
         professionalId: pro.id, professionalName: pro.name,
+        room: t.room,
       };
       await insertBooking(b);
       if (known) {

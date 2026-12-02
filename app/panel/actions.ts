@@ -5,7 +5,7 @@ import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { canManageChair, checkPassword, checkProfessionalPassword, endSession, passwordConfigured, requireAdmin, requireStaff, setProfessionalPassword, startSession } from "@/lib/auth";
-import { CATS } from "@/lib/catalog";
+import { CATS, ROOM_LABEL, normalizeRoom, type RoomType } from "@/lib/catalog";
 import { baseUrl } from "@/lib/clinic";
 import {
   clearProfessionalGoogleAuth, deleteBlock, deleteBooking, deleteCoupon, getBlock, getBooking, getCoupon, insertBlock, insertShiftRequest, getProfessional, getReplacement, getSettings, getTreatment, insertBooking, listProfessionals, listTreatments,
@@ -18,7 +18,7 @@ import { onBookingCancelled } from "@/lib/notify";
 import { broadcast, pushReady, sendPush, sendTomorrowReminders } from "@/lib/push";
 import { clearHits, clientIp, tooMany } from "@/lib/ratelimit";
 import { assignFromPanel, closeReplacementFor } from "@/lib/replacements";
-import { clashes, occupiedOn, overlaps, shiftsOf } from "@/lib/slots";
+import { clashes, occupiedOn, overlaps, roomCapacity, shiftsOf } from "@/lib/slots";
 import { syncCalendars } from "@/lib/sync";
 import { formatDateLong, isValidDate, toHHMM, toMin } from "@/lib/time";
 import { findPatientByRut, getPatient, patientFor, setBookingPatient } from "@/lib/records";
@@ -81,6 +81,7 @@ async function checkPanelSlotConflict(
   sMin: number,
   eMin: number,
   professionalId: string,
+  room: RoomType = "sala",
   ignoreBookingId?: string,
 ): Promise<{ error: string; owner?: Professional } | null> {
   await syncCalendars();
@@ -91,27 +92,37 @@ async function checkPanelSlotConflict(
   ]);
   const { occupied, absent } = await occupiedOn(date, new Date().toISOString(), cal);
   const others = ignoreBookingId ? occupied.filter(o => o.id !== ignoreBookingId) : occupied;
+  const cap = roomCapacity(room, settings);
 
-  if (clashes(sMin, eMin, professionalId, others, settings.chairs)) {
-    const hit = others.find(o => sMin < toMin(o.end) && eMin > toMin(o.start));
+  if (clashes(sMin, eMin, professionalId, others, cap, room)) {
+    const overlapping = others.filter(o => sMin < toMin(o.end) && eMin > toMin(o.start));
+    const proHit = overlapping.find(o => o.professionalId === professionalId || !o.professionalId);
+    const roomHit = overlapping.find(o => (o.room || "sala") === room);
+    const hit = proHit || roomHit;
+    const roomName = ROOM_LABEL[room];
     return {
       error: hit
-        ? `Ese horario choca con otra cita o bloqueo del sillón (${hit.start}–${hit.end}).`
-        : "Ese horario choca con otra cita o bloqueo del sillón.",
+        ? proHit && proHit.professionalId === professionalId
+          ? `Ese profesional ya tiene una cita en ese horario (${hit.start}–${hit.end}).`
+          : `Ese horario ya está ocupado en ${roomName} (${hit.start}–${hit.end}).`
+        : `Ese horario choca con otra cita o bloqueo en ${roomName}.`,
     };
   }
 
-  // Respeta los turnos protegidos de otros profesionales (cuando hay 1 sillón, nadie más puede agendar ahí sin permiso)
+  // Respeta los turnos protegidos cuando todos los cupos del tipo de espacio están reservados por turnos protegidos
   const protectedOthers = pros.filter(q => q.id !== professionalId && q.protectedShift);
+  const protectedHits: { q: Professional; hit: { s: number; e: number } }[] = [];
   for (const q of protectedOthers) {
     const qShifts = await shiftsOf(q, date, settings, cal);
     const hit = qShifts.find(sp => sMin < sp.e && eMin > sp.s && !overlaps(sMin, eMin, absent[q.id]));
-    if (hit) {
-      return {
-        error: `Ese horario pertenece al turno protegido de ${q.name} (${toHHMM(hit.s)}–${toHHMM(hit.e)}).`,
-        owner: q,
-      };
-    }
+    if (hit) protectedHits.push({ q, hit });
+  }
+  if (protectedHits.length >= cap) {
+    const { q, hit } = protectedHits[0];
+    return {
+      error: `Ese horario pertenece al turno protegido de ${q.name} (${toHHMM(hit.s)}–${toHHMM(hit.e)}).`,
+      owner: q,
+    };
   }
   return null;
 }
@@ -137,7 +148,7 @@ export async function moveBookingAction(
   const finalEnd = toHHMM(eMin);
   if (b.date === date && b.start === start && b.end === finalEnd) return { ok: true };
 
-  const conflict = await checkPanelSlotConflict(date, sMin, eMin, b.professionalId, b.id);
+  const conflict = await checkPanelSlotConflict(date, sMin, eMin, b.professionalId, b.room, b.id);
   if (conflict) return { error: conflict.error };
 
   await updateBooking(id, { date, start, end: finalEnd, duration });
@@ -189,7 +200,7 @@ export async function addManualBooking(_: unknown, fd: FormData): Promise<Manual
   const end = toHHMM(s + duration);
 
   const askPermission = fd.get("requestPermission") === "on" || fd.get("force") === "on";
-  const conflict = await checkPanelSlotConflict(date, s, s + duration, pro?.id || "");
+  const conflict = await checkPanelSlotConflict(date, s, s + duration, pro?.id || "", t.room);
   let permissionOwner: Professional | null = null;
 
   if (conflict) {
@@ -219,6 +230,7 @@ export async function addManualBooking(_: unknown, fd: FormData): Promise<Manual
     email, note: String(fd.get("note") || "").trim(), status, paymentId: "", paymentStatus: "",
     source: "panel", createdAt: new Date().toISOString(), expiresAt: "",
     professionalId: pro?.id || "", professionalName: pro?.name || "",
+    room: t.room,
   });
   const known = await getPatient(String(fd.get("patientId") || ""));
   const pat = known || await patientFor({ rut, name, phone: String(fd.get("phone") || "").trim(), email });
@@ -288,6 +300,7 @@ export async function updateTreatment(id: string, fd: FormData) {
     was: Math.max(0, Number(fd.get("was")) || 0),
     duration: Math.max(10, Number(fd.get("duration")) || t.duration),
     badge: String(fd.get("badge") || "").trim().slice(0, 30),
+    room: normalizeRoom(fd.get("room"), t.cat),
     active: fd.get("active") === "on",
   });
   revalidatePath("/panel/tratamientos");
@@ -306,6 +319,7 @@ export async function createTreatment(_: unknown, fd: FormData): Promise<{ error
   const all = await listTreatments();
   await saveTreatment({
     id, name, cat, price, was: 0, fromPrice: false, badge: "", active: true, photo: "",
+    room: normalizeRoom(fd.get("room"), cat),
     description: String(fd.get("description") || "").trim(),
     specs: String(fd.get("specs") || "").split(",").map(s => s.trim()).filter(Boolean),
     duration: Math.max(10, Number(fd.get("duration")) || 30),
@@ -350,18 +364,23 @@ export async function updateSettings(_: unknown, fd: FormData): Promise<{ error?
   s.slotStep = [15, 20, 30, 60].includes(Number(fd.get("slotStep"))) ? Number(fd.get("slotStep")) : 30;
   s.daysAhead = Math.min(120, Math.max(1, Number(fd.get("daysAhead")) || 30));
   s.leadMinutes = Math.max(0, Number(fd.get("leadMinutes")) || 0);
-  s.chairs = Math.min(10, Math.max(1, Number(fd.get("chairs")) || 1));
+  s.chairs = Math.min(10, Math.max(1, Number(fd.get("chairs")) || 2));
+  s.pabellones = Math.min(5, Math.max(1, Number(fd.get("pabellones")) || 1));
   s.closedDates = String(fd.get("closedDates") || "").split(/[\s,]+/).filter(isValidDate).sort();
-  const chairOpen = String(fd.get("chairOpen") || s.chairOpen), chairClose = String(fd.get("chairClose") || s.chairClose);
-  if (!/^\d{2}:\d{2}$/.test(chairOpen) || !/^\d{2}:\d{2}$/.test(chairClose) || toMin(chairClose) <= toMin(chairOpen)) return { error: "Revisa el horario del sillón." };
-  s.chairOpen = chairOpen; s.chairClose = chairClose;
-  s.rentalPrice = Math.max(0, Math.round(Number(fd.get("rentalPrice")) || 0));
-  s.rentalMinHours = Math.min(12, Math.max(1, Number(fd.get("rentalMinHours")) || 1));
-  s.rentalReleaseHours = Math.min(336, Math.max(0, Number(fd.get("rentalReleaseHours")) || 0));
-  s.rentalDaysAhead = Math.min(120, Math.max(1, Number(fd.get("rentalDaysAhead")) || 30));
+  if (fd.has("chairOpen")) {
+    const chairOpen = String(fd.get("chairOpen") || s.chairOpen), chairClose = String(fd.get("chairClose") || s.chairClose);
+    if (!/^\d{2}:\d{2}$/.test(chairOpen) || !/^\d{2}:\d{2}$/.test(chairClose) || toMin(chairClose) <= toMin(chairOpen)) return { error: "Revisa el horario de los espacios." };
+    s.chairOpen = chairOpen; s.chairClose = chairClose;
+  }
+  if (fd.has("rentalPrice")) {
+    s.rentalPrice = Math.max(0, Math.round(Number(fd.get("rentalPrice")) || 0));
+    s.rentalMinHours = Math.min(12, Math.max(1, Number(fd.get("rentalMinHours")) || 1));
+    s.rentalReleaseHours = Math.min(336, Math.max(0, Number(fd.get("rentalReleaseHours")) || 0));
+    s.rentalDaysAhead = Math.min(120, Math.max(1, Number(fd.get("rentalDaysAhead")) || 30));
+  }
   await saveSettings(s);
   revalidatePath("/", "layout");
-  return { ok: "Horario guardado." };
+  return { ok: "Configuración guardada." };
 }
 
 const PHOTO_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
