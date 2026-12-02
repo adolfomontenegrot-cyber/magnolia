@@ -1,10 +1,10 @@
 "use client";
 import { useActionState, useState, useTransition } from "react";
 import { createTreatment, setTreatmentPhoto, updateTreatment } from "@/app/panel/actions";
-import { photoUrl } from "@/lib/catalog";
+import { ROOM_LABEL, photoUrl, type RoomType } from "@/lib/catalog";
 import { keepOnError } from "@/lib/keep-form";
 
-type Row = { id: string; name: string; cat: string; price: number; was: number; duration: number; badge: string; active: boolean; photo: string };
+type Row = { id: string; name: string; cat: string; price: number; was: number; duration: number; badge: string; active: boolean; photo: string; room: RoomType };
 
 /** Foto del tratamiento: se ve en el carrusel de la portada. Se sube al elegirla, sin botón extra. */
 function TreatmentPhoto({ t }: { t: Row }) {
@@ -43,6 +43,12 @@ export function TreatmentRow({ t }: { t: Row }) {
     <tr onChange={() => { setDirty(true); setSaved(false); }}>
       <td><TreatmentPhoto t={t} /></td>
       <td><div className="name">{t.name}</div><div className="sub">{t.cat}</div></td>
+      <td>
+        <select className="select" form={formId} name="room" defaultValue={t.room} aria-label={`Espacio de ${t.name}`} style={{ minWidth: 155 }}>
+          <option value="sala">{ROOM_LABEL.sala}</option>
+          <option value="pabellon">{ROOM_LABEL.pabellon}</option>
+        </select>
+      </td>
       <td><input className="input" form={formId} name="price" type="number" min={0} step={1000} defaultValue={t.price} aria-label={`Precio de ${t.name}`} /></td>
       <td><input className="input" form={formId} name="was" type="number" min={0} step={1000} defaultValue={t.was || ""} placeholder="—" aria-label={`Precio antes de ${t.name}`} /></td>
       <td><input className="input" form={formId} name="duration" type="number" min={10} step={5} defaultValue={t.duration} aria-label={`Duración de ${t.name}`} style={{ width: 80 }} /></td>
@@ -64,6 +70,12 @@ export function NewTreatmentForm({ cats }: { cats: Record<string, string> }) {
       <div className="field"><label htmlFor="nt-name">Nombre</label><input className="input" id="nt-name" name="name" required placeholder="Ej: Bioestimulador de colágeno" /></div>
       <div className="field"><label htmlFor="nt-cat">Categoría</label>
         <select className="select" id="nt-cat" name="cat">{Object.entries(cats).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+      </div>
+      <div className="field"><label htmlFor="nt-room">Espacio de procedimiento</label>
+        <select className="select" id="nt-room" name="room" defaultValue="sala">
+          <option value="sala">{ROOM_LABEL.sala}</option>
+          <option value="pabellon">{ROOM_LABEL.pabellon}</option>
+        </select>
       </div>
       <div className="field"><label htmlFor="nt-price">Precio (CLP)</label><input className="input" id="nt-price" name="price" type="number" min={0} step={1000} required /></div>
       <div className="field"><label htmlFor="nt-dur">Duración (min)</label><input className="input" id="nt-dur" name="duration" type="number" min={10} step={5} defaultValue={30} /></div>

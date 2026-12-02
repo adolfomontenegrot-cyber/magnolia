@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { addBlockAction, addManualBooking, lookupPatientByRutAction, moveBookingAction, removeBlockAction, setBookingStatus } from "@/app/panel/actions";
 import { BookingActions } from "@/components/PanelAgenda";
-import { STATUS_LABEL } from "@/lib/catalog";
+import { ROOM_LABEL, ROOM_SHORT, STATUS_LABEL, type RoomType } from "@/lib/catalog";
 import { keepOnError } from "@/lib/keep-form";
 import { onRutInput, rutValid } from "@/lib/rut";
 import { clp } from "@/lib/time";
@@ -26,6 +26,7 @@ export type CalBooking = {
   source: string;
   status: string;
   kind: string;
+  room: RoomType;
   canAttend: boolean;
   patientId?: string;
 };
@@ -63,7 +64,7 @@ export type CalDayData = {
   bookings: CalBooking[];
 };
 
-export type CalTreatment = { id: string; name: string; price: number; duration: number };
+export type CalTreatment = { id: string; name: string; price: number; duration: number; room: RoomType };
 export type CalPro = { id: string; name: string };
 
 const START_MIN = 8 * 60 + 30; // 08:30
@@ -301,7 +302,7 @@ function CreateSlotModal({
                       onChange={e => { setTreatmentId(e.target.value); recalcEnd(start, e.target.value); }}
                     >
                       {treatments.map(t => (
-                        <option key={t.id} value={t.id}>{t.name} ({t.duration} min · {clp(t.price)})</option>
+                        <option key={t.id} value={t.id}>{t.name} · {ROOM_SHORT[t.room]} ({t.duration} min · {clp(t.price)})</option>
                       ))}
                     </select>
                   </div>
@@ -475,6 +476,7 @@ function BookingDetailModal({ booking, onClose }: { booking: CalBooking; onClose
         <div className="cf-modal-body" style={{ display: "grid", gap: 16 }}>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             <span className={`pill ${status}`}>{STATUS_LABEL[status] || status}</span>
+            <span className={`pill room-${booking.room}`}>{ROOM_LABEL[booking.room]}</span>
             <span className="pill atendida">{SOURCE_LABEL[booking.source] || booking.source}</span>
           </div>
 
@@ -499,6 +501,7 @@ function BookingDetailModal({ booking, onClose }: { booking: CalBooking; onClose
 
           <dl className="cm-dl">
             <div><dt>Tratamiento</dt><dd>{booking.treatmentName}</dd></div>
+            <div><dt>Espacio</dt><dd>{ROOM_LABEL[booking.room]}</dd></div>
             {booking.professionalName && <div><dt>Profesional</dt><dd>{booking.professionalName}</dd></div>}
             <div><dt>Valor</dt><dd>{clp(booking.price)}{booking.deposit > 0 ? ` (abono ${clp(booking.deposit)})` : ""}</dd></div>
             {booking.rut && <div><dt>RUT</dt><dd>{booking.rut}</dd></div>}
@@ -957,9 +960,12 @@ export default function AgendaCalendar({
                           onKeyDown={ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setDetailModal(b); } }}
                           className={`ag-ev is-${b.status} is-draggable${isDraggingThis ? " is-dragging" : ""}`}
                           style={{ top: posY(s) + 1, height: heightOf(s, e), ...overlapStyle }}
-                          title={`${b.start}–${b.end} · ${b.name} · ${STATUS_LABEL[b.status] || b.status} · ${b.treatmentName} (arrastra para mover)`}
+                          title={`${b.start}–${b.end} · ${b.name} · ${ROOM_LABEL[b.room]} · ${STATUS_LABEL[b.status] || b.status} · ${b.treatmentName} (arrastra para mover)`}
                         >
-                          <b>{b.start} · {b.name}</b>
+                          <b>
+                            {b.start} · {b.name}
+                            <span className={`ag-room-tag is-${b.room}`}>{ROOM_SHORT[b.room]}</span>
+                          </b>
                           <span>{b.treatmentName}{b.professionalName ? ` · ${b.professionalName}` : ""}</span>
                           <div
                             className="ag-resize"

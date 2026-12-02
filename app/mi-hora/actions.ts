@@ -80,6 +80,7 @@ export async function quickBookAction(
         createdAt: new Date(now).toISOString(),
         expiresAt: isFree ? "" : new Date(now + settings.holdMinutes * 60_000).toISOString(),
         professionalId: pro.id, professionalName: pro.name,
+        room: t.room,
       };
       await insertBooking(b);
       if (coupon) await incrementCouponUses(coupon.code);

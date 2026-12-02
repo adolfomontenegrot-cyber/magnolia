@@ -24,9 +24,22 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
         </div>
       </section>
       <section className="panel-box" style={{ display: "grid", gap: 14 }}>
-        <h2 style={{ margin: 0 }}>Reservas online</h2>
+        <h2 style={{ margin: 0 }}>Espacios y reservas online</h2>
+        <p className="muted" style={{ fontSize: 13, margin: 0 }}>
+          Cada tratamiento se asigna a una <b>Sala de Procedimientos</b> o al <b>Pabellón de Cirugía Menor</b> (en Tratamientos).
+          Ambos tipos de espacio se agendan en paralelo sin bloquearse entre sí (actualmente {settings.chairs + (settings.pabellones ?? 1)} sitios de procedimientos simultáneos).
+        </p>
+        <div className="form-grid">
+          <div className="field">
+            <label htmlFor="chairs">Salas de Procedimientos / Gabinetes (simultáneos)</label>
+            <input className="input" id="chairs" name="chairs" type="number" min={1} max={10} defaultValue={settings.chairs} />
+          </div>
+          <div className="field">
+            <label htmlFor="pabellones">Pabellones de Cirugía Menor (simultáneos)</label>
+            <input className="input" id="pabellones" name="pabellones" type="number" min={1} max={5} defaultValue={settings.pabellones ?? 1} />
+          </div>
+        </div>
         <div className="field"><label htmlFor="deposit">Abono al reservar (CLP)</label><input className="input" id="deposit" name="deposit" type="number" min={0} step={1000} defaultValue={settings.deposit} /></div>
-        <div className="field"><label htmlFor="chairs">Sillones (pacientes a la vez)</label><input className="input" id="chairs" name="chairs" type="number" min={1} max={10} defaultValue={settings.chairs} /></div>
         <div className="field"><label htmlFor="step">Horas cada</label>
           <select className="select" id="step" name="slotStep" defaultValue={settings.slotStep}>
             {[15, 20, 30, 60].map(m => <option key={m} value={m}>{m} minutos</option>)}
@@ -36,22 +49,6 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
         <div className="field"><label htmlFor="lead">Anticipación mínima (minutos)</label><input className="input" id="lead" name="leadMinutes" type="number" min={0} step={15} defaultValue={settings.leadMinutes} /></div>
         <button className="btn btn-primary" disabled={pending}>{pending ? "Guardando…" : "Guardar cambios"}</button>
         <p className={`msg ${state?.error ? "err" : "ok"}`} role="status">{state?.error || state?.ok}</p>
-      </section>
-      <section className="panel-box" style={{ display: "grid", gap: 14 }}>
-        <h2 style={{ margin: 0 }}>Sillón y arriendo</h2>
-        <p className="muted" style={{ fontSize: 13, margin: 0 }}>
-          Los dentistas externos arriendan desde <a href="/arriendo" target="_blank">/arriendo</a> (enlace privado: no aparece en la web) y pagan todo online.
-          Los turnos marcados como “protegidos” en Profesionales son solo para sus pacientes y no se arriendan. Las demás horas libres las puede tomar quien llegue primero: un paciente o un arriendo.
-        </p>
-        <div className="form-grid">
-          <div className="field"><label htmlFor="co">Sillón disponible desde</label><input className="input" id="co" name="chairOpen" type="time" defaultValue={settings.chairOpen} /></div>
-          <div className="field"><label htmlFor="cc">hasta</label><input className="input" id="cc" name="chairClose" type="time" defaultValue={settings.chairClose} /></div>
-          <div className="field"><label htmlFor="rp">Precio por hora (CLP). 0 = arriendo online apagado</label><input className="input" id="rp" name="rentalPrice" type="number" min={0} step={1000} defaultValue={settings.rentalPrice} /></div>
-          <div className="field"><label htmlFor="rm">Mínimo de horas por arriendo</label><input className="input" id="rm" name="rentalMinHours" type="number" min={1} max={12} defaultValue={settings.rentalMinHours} /></div>
-          <div className="field"><label htmlFor="rr">Abrir turnos protegidos vacíos para arriendo (horas antes; 0 = nunca)</label><input className="input" id="rr" name="rentalReleaseHours" type="number" min={0} max={336} defaultValue={settings.rentalReleaseHours} /></div>
-          <div className="field"><label htmlFor="rd">Se puede arrendar hasta (días)</label><input className="input" id="rd" name="rentalDaysAhead" type="number" min={1} max={120} defaultValue={settings.rentalDaysAhead} /></div>
-        </div>
-        <button className="btn btn-primary" disabled={pending}>{pending ? "Guardando…" : "Guardar cambios"}</button>
       </section>
     </form>
   );

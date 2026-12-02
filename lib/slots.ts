@@ -1,19 +1,33 @@
 import "server-only";
 import { calendarBusyOn, type Interval } from "./agenda";
+import type { RoomType } from "./catalog";
 import { busyBookings, getSettings, listProfessionals, professionalsForTreatment, type Booking, type Professional, type Settings, type Treatment } from "./db";
 import { addDays, nowMinutesCL, todayCL, toHHMM, toMin, weekday } from "./time";
 
 export const ANY = "any";
 
-type Occupied = Pick<Booking, "start" | "end" | "professionalId"> & { id?: string };
+type Occupied = Pick<Booking, "start" | "end" | "professionalId"> & { id?: string; room?: RoomType };
 
-/** ¿Choca un horario [start, end) de un profesional con lo ya ocupado?
- *  Choca si ese profesional ya tiene a alguien, si lo ocupado no tiene profesional (arriendo, bloqueo del sillón)
- *  o si todos los sillones están ocupados. */
-export function clashes(start: number, end: number, professionalId: string, others: Occupied[], chairs: number): boolean {
+/** Capacidad simultánea del tipo de espacio: 2 Salas de Procedimientos (chairs) y 1 Pabellón de Cirugía Menor (pabellones). */
+export function roomCapacity(room: RoomType, settings: Pick<Settings, "chairs" | "pabellones">): number {
+  return room === "pabellon" ? Math.max(1, settings.pabellones ?? 1) : Math.max(1, settings.chairs ?? 2);
+}
+
+/** ¿Choca un horario [start, end) de un profesional en un tipo de espacio con lo ya ocupado?
+ *  Choca si ese profesional ya tiene a alguien, si hay un bloqueo general del centro (sin profesional)
+ *  o si ya se alcanzó la capacidad de ese tipo de espacio (Salas de Procedimientos vs. Pabellón). */
+export function clashes(
+  start: number,
+  end: number,
+  professionalId: string,
+  others: Occupied[],
+  capacity: number,
+  room: RoomType = "sala",
+): boolean {
   const overlapping = others.filter(o => start < toMin(o.end) && end > toMin(o.start));
   if (overlapping.some(o => o.professionalId === professionalId || !o.professionalId || !professionalId)) return true;
-  return overlapping.length >= Math.max(1, chairs);
+  const sameRoom = overlapping.filter(o => (o.room || "sala") === room);
+  return sameRoom.length >= Math.max(1, capacity);
 }
 
 export const overlaps = (a: number, b: number, list: Interval[] = []) => list.some(i => a < toMin(i.end) && b > toMin(i.start));
@@ -64,7 +78,7 @@ export async function openDays(t: Treatment, professionalId: string = ANY, setti
   return days;
 }
 
-async function slotsFor(p: Professional, date: string, duration: number, settings: Settings, nowIso: string): Promise<string[]> {
+async function slotsFor(p: Professional, date: string, duration: number, room: RoomType, settings: Settings, nowIso: string): Promise<string[]> {
   const today = todayCL();
   if (date < today || date > addDays(today, settings.daysAhead)) return [];
   const cal = await calendarBusyOn(date);
@@ -79,12 +93,13 @@ async function slotsFor(p: Professional, date: string, duration: number, setting
   for (const q of others) {
     for (const x of await shiftsOf(q, date, settings, cal)) shifts.push({ id: q.id, ...x });
   }
+  const cap = roomCapacity(room, settings);
   const out: string[] = [];
   for (const { s: open, e: close } of mine) for (let t = open; t + duration <= close; t += settings.slotStep) {
     if (t < earliest) continue;
     if (overlaps(t, t + duration, absent[p.id])) continue;
-    if (shifts.filter(x => t < x.e && t + duration > x.s && !overlaps(t, t + duration, absent[x.id])).length >= Math.max(1, settings.chairs)) continue;
-    if (clashes(t, t + duration, p.id, occupied, settings.chairs)) continue;
+    if (shifts.filter(x => t < x.e && t + duration > x.s && !overlaps(t, t + duration, absent[x.id])).length >= cap) continue;
+    if (clashes(t, t + duration, p.id, occupied, cap, room)) continue;
     out.push(toHHMM(t));
   }
   return [...new Set(out)].sort();
@@ -94,7 +109,7 @@ export async function freeSlots(date: string, t: Treatment, professionalId: stri
   const s = settings ?? await getSettings();
   const nowIso = new Date().toISOString();
   const set = new Set<string>();
-  for (const p of await candidates(t, professionalId)) for (const slot of await slotsFor(p, date, t.duration, s, nowIso)) set.add(slot);
+  for (const p of await candidates(t, professionalId)) for (const slot of await slotsFor(p, date, t.duration, t.room, s, nowIso)) set.add(slot);
   return [...set].sort();
 }
 
@@ -102,7 +117,7 @@ export async function pickProfessional(date: string, start: string, t: Treatment
   const s = settings ?? await getSettings();
   const nowIso = new Date().toISOString();
   for (const p of await candidates(t, professionalId)) {
-    if ((await slotsFor(p, date, t.duration, s, nowIso)).includes(start)) return p;
+    if ((await slotsFor(p, date, t.duration, t.room, s, nowIso)).includes(start)) return p;
   }
   return null;
 }

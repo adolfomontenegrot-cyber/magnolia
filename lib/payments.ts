@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import { baseUrl, resultPath } from "./clinic";
 import { getBooking, getSettings, updateBooking, type Booking } from "./db";
 import { onBookingConfirmed } from "./notify";
-import { clashes, occupiedOn } from "./slots";
+import { clashes, occupiedOn, roomCapacity } from "./slots";
 import { toMin } from "./time";
 
 // Integración con Flow.cl (pasarela principal si están FLOW_API_KEY y FLOW_SECRET_KEY)
@@ -146,8 +146,9 @@ export async function syncPayment(paymentId: string): Promise<Booking | null> {
 export async function applyPaymentResult(b: Booking, paymentId: string, status: string, amount: number) {
   if (b.status === "confirmada" || b.status === "atendida") return;
   if (status === "approved" && amount >= b.deposit) {
+    const settings = await getSettings();
     const others = (await occupiedOn(b.date)).occupied.filter(o => o.id !== b.id);
-    const clash = clashes(toMin(b.start), toMin(b.end), b.professionalId, others, (await getSettings()).chairs);
+    const clash = clashes(toMin(b.start), toMin(b.end), b.professionalId, others, roomCapacity(b.room, settings), b.room);
     if (clash) { await updateBooking(b.id, { paymentId, paymentStatus: "approved_sin_hora" }); return; }
     await updateBooking(b.id, { status: "confirmada", paymentId, paymentStatus: status });
   } else {

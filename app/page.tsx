@@ -14,18 +14,18 @@ export const dynamic = "force-dynamic";
 const SPACES = [
   {
     n: "01",
-    title: "Box de Cosmetología Clínica",
-    desc: "Sillón dedicado a evaluación de piel, limpiezas faciales profundas, dermapen, peelings y protocolos personalizados de barrera cutánea.",
+    title: "Gabinete de Cosmetología · Sala 1",
+    desc: "Sala equipada para evaluación de piel, limpiezas faciales profundas, dermapen, peelings y protocolos personalizados de barrera cutánea.",
   },
   {
     n: "02",
-    title: "Box de Armonización Orofacial",
-    desc: "Segundo sillón clínico liderado por odontóloga para ácido hialurónico, labios, rinomodelación y toxina botulínica con enfoque natural.",
+    title: "Sala de Procedimientos · Sala 2",
+    desc: "Segunda sala clínica liderada por odontóloga para tratamientos inyectables y armonización orofacial: ácido hialurónico, labios, rinomodelación y toxina botulínica.",
   },
   {
     n: "03",
-    title: "Pabellón de Procedimientos",
-    desc: "Pabellón propio y equipado bajo estrictos estándares sanitarios para procedimientos estéticos avanzados en un entorno boutique privado.",
+    title: "Pabellón de Cirugía Menor",
+    desc: "Pabellón propio equipado bajo normativa sanitaria chilena para procedimientos estéticos ambulatorios en un entorno boutique privado.",
   },
 ];
 
@@ -75,7 +75,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
             <div>
               <p className="tag" style={{ marginBottom: 10 }}>{CLINIC_SUBTITLE} · Viña del Mar</p>
               <h1>Cada piel es un <em>mundo diferente</em></h1>
-              <p className="lead">Cosmetología clínica, armonización orofacial y procedimientos en pabellón, con un enfoque cálido, personalizado y profesional.</p>
+              <p className="lead">Dos salas de procedimientos (cosmetología clínica e inyectables) y pabellón de cirugía menor propio, con atención personalizada.</p>
               <div className="ctas">
                 <a className="btn btn-primary" href="#tratamientos">Ver tratamientos</a>
                 <Link className="btn btn-ghost" href="/reservar/evaluacion">Agendar evaluación</Link>

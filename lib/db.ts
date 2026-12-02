@@ -1,6 +1,7 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
+import { normalizeRoom, type RoomType } from "./catalog";
 import { ensurePgSchema, pgAll, pgOne, pgRun, pgTransaction } from "./pg";
 
 // Base de datos PostgreSQL (Railway DATABASE_URL). Todo el acceso principal pasa por este módulo.
@@ -19,6 +20,7 @@ export type Treatment = {
   active: boolean;
   sort: number;
   photo: string;
+  room: RoomType;
 };
 
 export type BookingStatus = "pendiente_pago" | "pendiente_permiso" | "confirmada" | "en_espera" | "atendiendose" | "atendida" | "no_asiste" | "cancelada" | "expirada";
@@ -48,6 +50,7 @@ export type Booking = {
   kind: BookingKind;
   gcalEventId: string;
   proGcalEventId?: string;
+  room: RoomType;
 };
 
 export type BookingKind = "paciente" | "arriendo";
@@ -62,6 +65,7 @@ export type Settings = {
   leadMinutes: number;
   closedDates: string[];
   chairs: number;
+  pabellones: number;
   chairOpen: string;
   chairClose: string;
   rentalPrice: number;
@@ -87,6 +91,7 @@ export const DEFAULT_SETTINGS: Settings = {
   leadMinutes: 120,
   closedDates: [],
   chairs: 2,
+  pabellones: 1,
   chairOpen: "08:00",
   chairClose: "22:00",
   rentalPrice: 0,
@@ -96,18 +101,18 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 const SEED: Omit<Treatment, "active" | "photo">[] = [
-  { id: "evaluacion", cat: "evaluacion", name: "Evaluación estética facial", description: "Evaluamos tu tipo de piel y objetivos para diseñar un plan personalizado con presupuesto claro.", specs: ["30 min", "Se descuenta del tratamiento"], price: 25000, was: 0, fromPrice: false, badge: "Empieza aquí", duration: 30, sort: 0 },
-  { id: "limpieza-facial", cat: "cosmetologia", name: "Limpieza facial profunda", description: "Higienización, extracción suave, exfoliación e hidratación adaptada a las necesidades de tu piel.", specs: ["60 min", "Todo tipo de piel"], price: 45000, was: 55000, fromPrice: false, badge: "Más pedido", duration: 60, sort: 1 },
-  { id: "dermapen", cat: "cosmetologia", name: "Dermapen · Microneedling", description: "Estimulación de colágeno con activos específicos para textura, poros, luminosidad y marcas.", specs: ["60 min", "Activos personalizados"], price: 75000, was: 90000, fromPrice: false, badge: "", duration: 60, sort: 2 },
-  { id: "peeling-quimico", cat: "cosmetologia", name: "Peeling dermocosmético", description: "Renovación celular controlada para manchas, tono apagado y mejora de la calidad de piel.", specs: ["45 min", "Según fototipo"], price: 65000, was: 80000, fromPrice: false, badge: "", duration: 45, sort: 3 },
-  { id: "hidratacion-glow", cat: "cosmetologia", name: "Hidratación y luminosidad", description: "Protocolo intensivo de barrera cutánea e hidratación profunda para una piel fresca y radiante.", specs: ["50 min", "Sin tiempo de recuperación"], price: 55000, was: 70000, fromPrice: false, badge: "", duration: 50, sort: 4 },
-  { id: "lips-perfilado", cat: "labios", name: "Perfilado y volumen de labios", description: "Define el contorno y aporta volumen armónico con ácido hialurónico de alta gama.", specs: ["45 min", "1 ml", "9–12 meses"], price: 220000, was: 275000, fromPrice: false, badge: "Más pedido", duration: 45, sort: 5 },
-  { id: "lips-hidra", cat: "labios", name: "Hidratación de labios", description: "Ácido hialurónico de baja densidad para labios suaves e hidratados sin alterar su forma.", specs: ["30 min", "1 ml", "6 meses"], price: 160000, was: 200000, fromPrice: false, badge: "", duration: 30, sort: 6 },
-  { id: "rino", cat: "nariz", name: "Rinomodelación", description: "Armoniza el dorso y eleva la punta nasal sin cirugía mediante ácido hialurónico.", specs: ["45 min", "1 ml", "12–18 meses"], price: 250000, was: 315000, fromPrice: false, badge: "", duration: 45, sort: 7 },
-  { id: "ah-ojeras", cat: "armonizacion", name: "Relleno de ojeras", description: "Atenúa el surco lagrimal y devuelve frescura a la mirada con técnica segura.", specs: ["45 min", "1 ml", "12 meses"], price: 240000, was: 300000, fromPrice: false, badge: "", duration: 45, sort: 8 },
-  { id: "ah-menton", cat: "armonizacion", name: "Armonización facial con ácido hialurónico", description: "Proyección de mentón, pómulos o surcos diseñada a medida de tus proporciones.", specs: ["45 min", "1–2 ml", "12–18 meses"], price: 230000, was: 290000, fromPrice: true, badge: "", duration: 45, sort: 9 },
-  { id: "botox-3", cat: "toxina", name: "Toxina botulínica 3 zonas", description: "Suaviza líneas de expresión en frente, entrecejo y contorno de ojos con resultado natural.", specs: ["30 min", "Efecto en 7–14 días", "4–6 meses"], price: 180000, was: 225000, fromPrice: false, badge: "", duration: 30, sort: 10 },
-  { id: "pabellon-proc", cat: "pabellon", name: "Evaluación para procedimiento en pabellón", description: "Consulta clínica previa para procedimientos estéticos en nuestro pabellón equipado.", specs: ["45 min", "Pabellón propio"], price: 30000, was: 0, fromPrice: false, badge: "Pabellón", duration: 45, sort: 11 },
+  { id: "evaluacion", cat: "evaluacion", room: "sala", name: "Evaluación estética facial", description: "Evaluamos tu tipo de piel y objetivos para diseñar un plan personalizado con presupuesto claro.", specs: ["30 min", "Se descuenta del tratamiento"], price: 25000, was: 0, fromPrice: false, badge: "Empieza aquí", duration: 30, sort: 0 },
+  { id: "limpieza-facial", cat: "cosmetologia", room: "sala", name: "Limpieza facial profunda", description: "Higienización, extracción suave, exfoliación e hidratación adaptada a las necesidades de tu piel.", specs: ["60 min", "Todo tipo de piel"], price: 45000, was: 55000, fromPrice: false, badge: "Más pedido", duration: 60, sort: 1 },
+  { id: "dermapen", cat: "cosmetologia", room: "sala", name: "Dermapen · Microneedling", description: "Estimulación de colágeno con activos específicos para textura, poros, luminosidad y marcas.", specs: ["60 min", "Activos personalizados"], price: 75000, was: 90000, fromPrice: false, badge: "", duration: 60, sort: 2 },
+  { id: "peeling-quimico", cat: "cosmetologia", room: "sala", name: "Peeling dermocosmético", description: "Renovación celular controlada para manchas, tono apagado y mejora de la calidad de piel.", specs: ["45 min", "Según fototipo"], price: 65000, was: 80000, fromPrice: false, badge: "", duration: 45, sort: 3 },
+  { id: "hidratacion-glow", cat: "cosmetologia", room: "sala", name: "Hidratación y luminosidad", description: "Protocolo intensivo de barrera cutánea e hidratación profunda para una piel fresca y radiante.", specs: ["50 min", "Sin tiempo de recuperación"], price: 55000, was: 70000, fromPrice: false, badge: "", duration: 50, sort: 4 },
+  { id: "lips-perfilado", cat: "labios", room: "sala", name: "Perfilado y volumen de labios", description: "Define el contorno y aporta volumen armónico con ácido hialurónico de alta gama.", specs: ["45 min", "1 ml", "9–12 meses"], price: 220000, was: 275000, fromPrice: false, badge: "Más pedido", duration: 45, sort: 5 },
+  { id: "lips-hidra", cat: "labios", room: "sala", name: "Hidratación de labios", description: "Ácido hialurónico de baja densidad para labios suaves e hidratados sin alterar su forma.", specs: ["30 min", "1 ml", "6 meses"], price: 160000, was: 200000, fromPrice: false, badge: "", duration: 30, sort: 6 },
+  { id: "rino", cat: "nariz", room: "sala", name: "Rinomodelación", description: "Armoniza el dorso y eleva la punta nasal sin cirugía mediante ácido hialurónico.", specs: ["45 min", "1 ml", "12–18 meses"], price: 250000, was: 315000, fromPrice: false, badge: "", duration: 45, sort: 7 },
+  { id: "ah-ojeras", cat: "armonizacion", room: "sala", name: "Relleno de ojeras", description: "Atenúa el surco lagrimal y devuelve frescura a la mirada con técnica segura.", specs: ["45 min", "1 ml", "12 meses"], price: 240000, was: 300000, fromPrice: false, badge: "", duration: 45, sort: 8 },
+  { id: "ah-menton", cat: "armonizacion", room: "sala", name: "Armonización facial con ácido hialurónico", description: "Proyección de mentón, pómulos o surcos diseñada a medida de tus proporciones.", specs: ["45 min", "1–2 ml", "12–18 meses"], price: 230000, was: 290000, fromPrice: true, badge: "", duration: 45, sort: 9 },
+  { id: "botox-3", cat: "toxina", room: "sala", name: "Toxina botulínica 3 zonas", description: "Suaviza líneas de expresión en frente, entrecejo y contorno de ojos con resultado natural.", specs: ["30 min", "Efecto en 7–14 días", "4–6 meses"], price: 180000, was: 225000, fromPrice: false, badge: "", duration: 30, sort: 10 },
+  { id: "pabellon-proc", cat: "pabellon", room: "pabellon", name: "Procedimiento en Pabellón de Cirugía Menor", description: "Procedimiento estético ambulatorio en nuestro pabellón equipado bajo normativa sanitaria.", specs: ["45 min", "Pabellón propio"], price: 30000, was: 0, fromPrice: false, badge: "Pabellón", duration: 45, sort: 11 },
 ];
 
 export type Professional = {
@@ -148,9 +153,9 @@ const DENTIST_CATS = new Set(["evaluacion", "labios", "nariz", "armonizacion", "
 async function insertMagnoliaSeed() {
   for (const t of SEED) {
     await pgRun(
-      `INSERT INTO treatments (id,name,cat,description,specs,price,was,from_price,badge,duration,active,sort,photo)
-       VALUES (?,?,?,?,?,?,?,?,?,?,1,?,'') ON CONFLICT (id) DO NOTHING`,
-      [t.id, t.name, t.cat, t.description, JSON.stringify(t.specs), t.price, t.was, t.fromPrice ? 1 : 0, t.badge, t.duration, t.sort],
+      `INSERT INTO treatments (id,name,cat,description,specs,price,was,from_price,badge,duration,active,sort,photo,room)
+       VALUES (?,?,?,?,?,?,?,?,?,?,1,?,'',?) ON CONFLICT (id) DO NOTHING`,
+      [t.id, t.name, t.cat, t.description, JSON.stringify(t.specs), t.price, t.was, t.fromPrice ? 1 : 0, t.badge, t.duration, t.sort, t.room],
     );
   }
   const pros: { id: string; name: string; title: string; bio: string; sort: number; hours: Record<string, DayHours>; cats: Set<string> }[] = [
@@ -223,6 +228,12 @@ async function seedAndMigrate() {
        WHERE id = 'odontologa' AND name LIKE 'Odontóloga%'`,
     );
   });
+
+  // Marca tratamientos de categoría pabellon (y sus reservas existentes) en el espacio 'pabellon'.
+  await once("magnolia-rooms-v1", async () => {
+    await pgRun("UPDATE treatments SET room = 'pabellon' WHERE cat = 'pabellon'");
+    await pgRun("UPDATE bookings SET room = 'pabellon' WHERE treatment_id IN (SELECT id FROM treatments WHERE room = 'pabellon')");
+  });
 }
 
 export async function ensureDb(): Promise<void> {
@@ -235,6 +246,7 @@ const toTreatment = (r: Row): Treatment => ({
   specs: JSON.parse(String(r.specs || "[]")), price: Number(r.price), was: Number(r.was),
   fromPrice: !!r.from_price, badge: String(r.badge), duration: Number(r.duration), active: !!r.active, sort: Number(r.sort),
   photo: String(r.photo ?? ""),
+  room: normalizeRoom(r.room, String(r.cat || "")),
 });
 const toBooking = (r: Row): Booking => ({
   id: String(r.id), treatmentId: String(r.treatment_id), treatmentName: String(r.treatment_name), price: Number(r.price),
@@ -245,6 +257,7 @@ const toBooking = (r: Row): Booking => ({
   professionalId: String(r.professional_id ?? ""), professionalName: String(r.professional_name ?? ""),
   kind: (r.kind === "arriendo" ? "arriendo" : "paciente"), gcalEventId: String(r.gcal_event_id ?? ""),
   proGcalEventId: String(r.pro_gcal_event_id ?? ""),
+  room: normalizeRoom(r.room),
 });
 
 /* Tratamientos */
@@ -260,13 +273,14 @@ export async function getTreatment(id: string): Promise<Treatment | null> {
 }
 export async function saveTreatment(t: Treatment) {
   await ensureDb();
+  const room = normalizeRoom(t.room, t.cat);
   await pgRun(
-    `INSERT INTO treatments (id,name,cat,description,specs,price,was,from_price,badge,duration,active,sort,photo)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `INSERT INTO treatments (id,name,cat,description,specs,price,was,from_price,badge,duration,active,sort,photo,room)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON CONFLICT(id) DO UPDATE SET name=excluded.name, cat=excluded.cat, description=excluded.description, specs=excluded.specs,
        price=excluded.price, was=excluded.was, from_price=excluded.from_price, badge=excluded.badge, duration=excluded.duration,
-       active=excluded.active, sort=excluded.sort, photo=excluded.photo`,
-    [t.id, t.name, t.cat, t.description, JSON.stringify(t.specs), t.price, t.was, t.fromPrice ? 1 : 0, t.badge, t.duration, t.active ? 1 : 0, t.sort, t.photo || ""],
+       active=excluded.active, sort=excluded.sort, photo=excluded.photo, room=excluded.room`,
+    [t.id, t.name, t.cat, t.description, JSON.stringify(t.specs), t.price, t.was, t.fromPrice ? 1 : 0, t.badge, t.duration, t.active ? 1 : 0, t.sort, t.photo || "", room],
   );
 }
 
@@ -304,17 +318,17 @@ export async function busyBookings(date: string, nowIso: string): Promise<Bookin
 export async function insertBooking(b: Booking) {
   await ensureDb();
   await pgRun(
-    `INSERT INTO bookings (id,treatment_id,treatment_name,price,deposit,duration,date,start,"end",name,phone,email,note,status,payment_id,payment_status,source,created_at,expires_at,professional_id,professional_name,kind)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-    [b.id, b.treatmentId, b.treatmentName, b.price, b.deposit, b.duration, b.date, b.start, b.end, b.name, b.phone, b.email, b.note, b.status, b.paymentId, b.paymentStatus, b.source, b.createdAt, b.expiresAt, b.professionalId, b.professionalName, b.kind],
+    `INSERT INTO bookings (id,treatment_id,treatment_name,price,deposit,duration,date,start,"end",name,phone,email,note,status,payment_id,payment_status,source,created_at,expires_at,professional_id,professional_name,kind,room)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+    [b.id, b.treatmentId, b.treatmentName, b.price, b.deposit, b.duration, b.date, b.start, b.end, b.name, b.phone, b.email, b.note, b.status, b.paymentId, b.paymentStatus, b.source, b.createdAt, b.expiresAt, b.professionalId, b.professionalName, b.kind, normalizeRoom(b.room)],
   );
 }
-export async function updateBooking(id: string, patch: Partial<Pick<Booking, "status" | "paymentId" | "paymentStatus" | "expiresAt" | "professionalId" | "professionalName" | "gcalEventId" | "proGcalEventId" | "date" | "start" | "end" | "duration">>) {
+export async function updateBooking(id: string, patch: Partial<Pick<Booking, "status" | "paymentId" | "paymentStatus" | "expiresAt" | "professionalId" | "professionalName" | "gcalEventId" | "proGcalEventId" | "date" | "start" | "end" | "duration" | "room">>) {
   await ensureDb();
   const map: Record<string, string> = {
     status: "status", paymentId: "payment_id", paymentStatus: "payment_status", expiresAt: "expires_at",
     professionalId: "professional_id", professionalName: "professional_name", gcalEventId: "gcal_event_id",
-    proGcalEventId: "pro_gcal_event_id", date: "date", start: "start", end: '"end"', duration: "duration",
+    proGcalEventId: "pro_gcal_event_id", date: "date", start: "start", end: '"end"', duration: "duration", room: "room",
   };
   const keys = Object.keys(patch).filter(k => k in map) as (keyof typeof patch)[];
   if (!keys.length) return;

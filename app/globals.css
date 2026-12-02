@@ -1040,6 +1040,17 @@ button.cell.free:hover, button.cell.half:hover { outline: 2px solid var(--accent
   .spaces-grid { grid-template-columns: 1fr; }
 }
 
+/* Etiqueta de espacio (Sala de Procedimientos vs Pabellón de Cirugía Menor) en agenda */
+.ag-room-tag {
+  display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; padding: 1px 6px; border-radius: 999px; margin-left: 5px;
+  vertical-align: middle; line-height: 1.4;
+}
+.ag-room-tag.is-pabellon { background: #4A3533; color: #FAF6F4; }
+.ag-room-tag.is-sala { background: rgba(255, 255, 255, .24); color: inherit; }
+.pill.room-pabellon { background: #4A3533; color: #FAF6F4; }
+.pill.room-sala { background: var(--accent-soft); color: var(--ink); }
+
 
 
 

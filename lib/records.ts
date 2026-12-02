@@ -1,5 +1,6 @@
 import "server-only";
 import crypto from "node:crypto";
+import { normalizeRoom } from "./catalog";
 import { ensureDb, professionalsForTreatment, type Booking } from "./db";
 import { pgAll, pgOne, pgRun, pgTransaction } from "./pg";
 import type { FormTemplate } from "./clinical-templates";
@@ -175,7 +176,7 @@ export async function bookingsOfPatient(patientId: string): Promise<Booking[]> {
     duration: Number(r.duration), date: S(r.date), start: S(r.start), end: S(r.end), name: S(r.name), phone: S(r.phone), email: S(r.email),
     note: S(r.note), status: r.status as Booking["status"], paymentId: S(r.payment_id), paymentStatus: S(r.payment_status), source: S(r.source),
     createdAt: S(r.created_at), expiresAt: S(r.expires_at), professionalId: S(r.professional_id), professionalName: S(r.professional_name),
-    kind: "paciente", gcalEventId: S(r.gcal_event_id),
+    kind: "paciente", gcalEventId: S(r.gcal_event_id), room: normalizeRoom(r.room),
   }));
 }
 

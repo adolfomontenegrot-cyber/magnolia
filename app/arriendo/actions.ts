@@ -36,7 +36,7 @@ export async function createRental(input: RentalInput): Promise<{ url?: string; 
         price, deposit: price, duration: hours * 60, date: input.date, start: input.start, end: toHHMM(toMin(input.start) + hours * 60),
         name, phone, email, note, status: "pendiente_pago", paymentId: "", paymentStatus: "", source: "arriendo",
         createdAt: new Date(now).toISOString(), expiresAt: new Date(now + s.holdMinutes * 60_000).toISOString(),
-        professionalId: "", professionalName: "",
+        professionalId: "", professionalName: "", room: "sala",
       };
       await insertBooking(b);
       return b;

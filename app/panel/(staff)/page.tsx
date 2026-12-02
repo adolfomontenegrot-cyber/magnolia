@@ -125,7 +125,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
   const alerts = all.filter(b => b.paymentStatus === "approved_sin_hora" && b.status !== "cancelada");
   const gridBookings = all.filter(visibleOnGrid);
   const patientIds = await bookingPatientIds(gridBookings.map(b => b.id));
-  const treatments = rawTreatments.map(t => ({ id: t.id, name: t.name, price: t.price, duration: t.duration }));
+  const treatments = rawTreatments.map(t => ({ id: t.id, name: t.name, price: t.price, duration: t.duration, room: t.room }));
   const proName = (id: string) => pros.find(p => p.id === id)?.name || id;
   const prefill = pt ? { id: pt.id, firstName: pt.firstName, lastName1: pt.lastName1, lastName2: pt.lastName2, phone: pt.phone, email: pt.email, rut: pt.rut } : null;
 
@@ -140,7 +140,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
   );
 
   const targetPros = proFilter ? pros.filter(p => p.id === proFilter) : pros.filter(p => p.active);
-  const headerTitle = proFilter ? proName(proFilter) : "Magnolia Derm · Todos los profesionales";
+  const headerTitle = proFilter ? proName(proFilter) : "Magnolia Derm · 2 Salas + 1 Pabellón";
 
   const calDays: CalDayData[] = await Promise.all(calDates.map(async d => {
     const cal = await calendarBusyOn(d);
@@ -157,7 +157,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
           id: hit?.id,
           canRemove: hit ? canChair : false,
           date: d, start: i.start, end: i.end,
-          label: i.title || "Sillón ocupado", who: "Todo el sillón",
+          label: i.title || "Centro bloqueado", who: "Todos los espacios",
         };
       }),
       ...Object.entries(cal.pros)
@@ -193,6 +193,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
         source: b.source,
         status: b.status,
         kind: b.kind,
+        room: b.room,
         canAttend: b.kind === "paciente" && (b.status === "confirmada" || b.status === "en_espera" || b.status === "atendiendose" || b.status === "atendida") && b.date <= today,
         patientId: pid,
       };
